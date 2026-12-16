@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import posixpath
 import shlex
 import time
 import secrets
@@ -15,11 +16,11 @@ gi.require_version("Vte", "3.91")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango, Vte  # noqa: E402
 
-from termdeck.terminal import shell_hook  # noqa: E402
+from termdeck.terminal import links, shell_hook  # noqa: E402
+from termdeck.terminal.links import PATH_RE  # noqa: E402
 from termdeck.terminal.ssh_watcher import SshTarget  # noqa: E402
 
 URL_RE = r"(https?|ftp)://[\w\-.~:/?#\[\]@!$&'()*+,;=%]+[\w/#=&-]"
-PATH_RE = r"(~|\.{0,2})?/[\w\-.~/]+(:\d+)?"
 PCRE2_MULTILINE = 0x00000400
 
 # "auto" follows the app's light/dark style, like GNOME Console
@@ -366,16 +367,41 @@ class TerminalPane(Gtk.Box):
             gesture.set_state(Gtk.EventSequenceState.CLAIMED)
 
     def _open_match(self, text: str) -> None:
-        if "://" in text:
-            Gtk.UriLauncher.new(text).launch(self.get_root(), None, None, None)
+        win = self.get_root()
+        remote = bool(self.ssh)
+        if text.startswith("file://"):
+            host, text = links.from_file_uri(text)
+            remote = host not in ("", "localhost", GLib.get_host_name())
+        elif "://" in text:
+            Gtk.UriLauncher.new(text).launch(win, None, None, None)
             return
-        path = text.split(":")[0]
-        if path.startswith("~"):
-            path = os.path.expanduser(path)
+        if remote:
+            self._reveal_remote(text)
+            return
+        hit = links.resolve_local(text, self.cwd())
+        if not hit:
+            win.toast(f"Không tìm thấy “{text}”")
+            return
+        Gtk.FileLauncher.new(Gio.File.new_for_path(hit[0])).launch(win, None, None, None)
+
+    def _reveal_remote(self, text: str) -> None:
+        """Paths printed by a remote shell: show their folder in the Files panel."""
+        win = self.get_root()
+        files = win.files
+        path, _line = links.split_location(text.rstrip(".,;)"))
+        conn = files.conn
+        if not (self.ssh and self.ssh.ready and conn and conn.session):
+            win.toast("Đường dẫn nằm trên máy remote, chưa có kết nối Files")
+            return
+        if path == "~" or path.startswith("~/"):
+            path = posixpath.join(conn.session.home, path[2:])
         elif not path.startswith("/"):
-            path = os.path.join(self.cwd() or os.path.expanduser("~"), path)
-        if os.path.exists(path):
-            Gtk.FileLauncher.new(Gio.File.new_for_path(path)).launch(self.get_root(), None, None, None)
+            path = posixpath.join(self.osc7_remote_dir() or conn.cwd or conn.session.home, path)
+        path = posixpath.normpath(path)
+        folder = path if text.endswith("/") else (posixpath.dirname(path) or "/")
+        win.show_panel("files")
+        files.navigate(folder)
+        win.toast(f"Files: {folder}")
 
     def _on_key(self, _c, keyval, _code, state):
         return False
