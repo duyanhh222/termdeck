@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termdeck"
+version = "1.0.0"
+description = "Terminal for Ubuntu with process/disk monitor, safe cleaner and SSH file transfer"
+readme = "README.md"
+requires-python = ">=3.10"
+# GTK 4, libadwaita, VTE and libsecret come from apt (gir1.2-*), not from PyPI.
+dependencies = ["psutil>=5.9", "paramiko>=2.12"]
+
+[project.scripts]
+termdeck = "termdeck.app:main"
+
+[tool.setuptools.packages.find]
+include = ["termdeck*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

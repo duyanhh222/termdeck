@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>TermDeck</vendor>
+  <action id="com.kiaisoft.termdeck.clean">
+    <description>Clean system caches and old logs</description>
+    <description xml:lang="vi">Dọn cache hệ thống và log cũ</description>
+    <message>Authentication is required to clean system files (APT cache, journal, crash reports, old snaps)</message>
+    <message xml:lang="vi">Cần mật khẩu admin để dọn file hệ thống (APT cache, journal, báo cáo crash, snap cũ)</message>
+    <icon_name>com.kiaisoft.termdeck</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/termdeck-helper</annotate>
+  </action>
+</policyconfig>

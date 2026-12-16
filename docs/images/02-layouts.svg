@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="330" viewBox="0 0 1320 330">
+<rect width="1320" height="330" fill="#15151a"/>
+<rect x="30.0" y="30.0" width="300.0" height="220.0" fill="#242424" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="30.0" y="30.0" width="300.0" height="24.0" fill="#303030" rx="10"/>
+<rect x="30.0" y="42.0" width="300.0" height="12.0" fill="#303030"/>
+<rect x="31.0" y="234.0" width="298.0" height="15.0" fill="#303030" rx="8"/>
+<rect x="31.0" y="54.0" width="178.8" height="180.0" fill="#171421"/>
+<rect x="209.8" y="54.0" width="119.2" height="180.0" fill="#2a2a2a"/>
+<text x="120.4" y="148.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Terminal</text>
+<text x="269.4" y="148.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Panel</text>
+<text x="180.0" y="278.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Panel bên phải (mặc định)</text>
+<rect x="350.0" y="30.0" width="300.0" height="220.0" fill="#242424" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="350.0" y="30.0" width="300.0" height="24.0" fill="#303030" rx="10"/>
+<rect x="350.0" y="42.0" width="300.0" height="12.0" fill="#303030"/>
+<rect x="351.0" y="234.0" width="298.0" height="15.0" fill="#303030" rx="8"/>
+<rect x="351.0" y="54.0" width="298.0" height="99.0" fill="#171421"/>
+<rect x="351.0" y="153.0" width="298.0" height="81.0" fill="#2a2a2a"/>
+<text x="500.0" y="108.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Terminal</text>
+<text x="500.0" y="198.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Panel</text>
+<text x="500.0" y="278.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Panel bên dưới</text>
+<rect x="670.0" y="30.0" width="300.0" height="220.0" fill="#242424" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="670.0" y="30.0" width="300.0" height="24.0" fill="#303030" rx="10"/>
+<rect x="670.0" y="42.0" width="300.0" height="12.0" fill="#303030"/>
+<rect x="671.0" y="234.0" width="298.0" height="15.0" fill="#303030" rx="8"/>
+<rect x="671.0" y="54.0" width="298.0" height="180.0" fill="#171421"/>
+<text x="820.0" y="148.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Terminal</text>
+<text x="820.0" y="278.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Ẩn panel — chỉ terminal</text>
+<rect x="990.0" y="30.0" width="300.0" height="220.0" fill="#242424" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="990.0" y="30.0" width="300.0" height="24.0" fill="#303030" rx="10"/>
+<rect x="990.0" y="42.0" width="300.0" height="12.0" fill="#303030"/>
+<rect x="991.0" y="234.0" width="298.0" height="15.0" fill="#303030" rx="8"/>
+<rect x="991.0" y="54.0" width="178.8" height="180.0" fill="#171421"/>
+<rect x="1169.8" y="54.0" width="119.2" height="180.0" fill="#2a2a2a"/>
+<line x1="991.0" y1="144.0" x2="1169.8" y2="144.0" stroke="#4a4a4a" stroke-width="2"/>
+<text x="1080.4" y="104.4" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Terminal A</text>
+<text x="1080.4" y="194.4" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Terminal B</text>
+<text x="1229.4" y="148.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Panel</text>
+<text x="1140.0" y="278.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Chia đôi terminal + panel</text>
+<text x="660.0" y="312.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Panel rộng 360–640 px, kéo mép để đổi; cửa sổ hẹp hơn 900 px thì panel tự chuyển xuống dưới.</text>
+</svg>

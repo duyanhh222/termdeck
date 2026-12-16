@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="800" viewBox="0 0 1320 800">
+<rect width="1320" height="800" fill="#15151a"/>
+<rect x="40.0" y="24.0" width="1240.0" height="752.0" fill="#242424" rx="12" stroke="#4a4a4a" stroke-width="1"/>
+<rect x="40.0" y="24.0" width="1240.0" height="46.0" fill="#303030" rx="12"/>
+<rect x="40.0" y="44.0" width="1240.0" height="26.0" fill="#303030"/>
+<line x1="40.0" y1="70.0" x2="1280.0" y2="70.0" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="50.0" y="33.0" width="34.0" height="28.0" fill="#444444" rx="6"/>
+<rect x="58.0" y="39.0" width="18.0" height="15.0" fill="none" rx="2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="58.0" y="39.0" width="7.0" height="15.0" fill="#f2f2f2" rx="1"/>
+<text x="106.0" y="52.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">~/Documents/unity</text>
+<text x="254.0" y="52.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">×</text>
+<circle cx="290.0" cy="47.0" r="4" fill="#57e389"/>
+<text x="301.0" y="52.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">ssh prod-api</text>
+<text x="436.0" y="52.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">×</text>
+<rect x="458.0" y="31.0" width="178.0" height="32.0" fill="#444444" rx="7"/>
+<circle cx="472.0" cy="47.0" r="4" fill="#57e389"/>
+<text x="483.0" y="52.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">ssh prod-db</text>
+<text x="618.0" y="52.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">×</text>
+<text x="652.0" y="53.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="18" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">+</text>
+<circle cx="1093.0" cy="45.0" r="6" fill="none" stroke="#f2f2f2" stroke-width="1.6"/>
+<line x1="1097.5" y1="49.5" x2="1102.0" y2="54.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<rect x="1117.0" y="33.0" width="32.0" height="28.0" fill="#444444" rx="6"/>
+<rect x="1124.0" y="39.0" width="18.0" height="15.0" fill="none" rx="2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="1135.0" y="39.0" width="7.0" height="15.0" fill="#f2f2f2" rx="1"/>
+<line x1="1166.0" y1="41.0" x2="1182.0" y2="41.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<line x1="1166.0" y1="47.0" x2="1182.0" y2="47.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<line x1="1166.0" y1="53.0" x2="1182.0" y2="53.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<circle cx="1202.0" cy="47.0" r="10" fill="#444444"/>
+<text x="1202.0" y="51.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="middle" xml:space="preserve">–</text>
+<circle cx="1230.0" cy="47.0" r="10" fill="#444444"/>
+<text x="1230.0" y="51.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="middle" xml:space="preserve">□</text>
+<circle cx="1258.0" cy="47.0" r="10" fill="#444444"/>
+<text x="1258.0" y="51.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="311.0" y="71.0" width="968.0" height="675.0" fill="#171421"/>
+<text x="323.0" y="93.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#a0a0a0">Đang kết nối tới </tspan><tspan fill="#f2f2f2">prod-db</tspan><tspan fill="#a0a0a0"> (postgres@10.0.3.40) qua jump host </tspan><tspan fill="#f2f2f2">bastion</tspan><tspan fill="#a0a0a0">…</tspan></text>
+<text x="323.0" y="112.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#f2f2f2">Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)</tspan></text>
+<text x="323.0" y="131.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#a0a0a0">Last login: Tue Dec 15 09:12:44 2026 from 10.0.1.5</tspan></text>
+<text x="323.0" y="150.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#f8e45c">postgres@prod-db</tspan><tspan fill="#f2f2f2">:</tspan><tspan fill="#3584e4">~</tspan><tspan fill="#f2f2f2">$ </tspan><tspan fill="#f2f2f2">df -h /var/lib/postgresql</tspan></text>
+<text x="323.0" y="169.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#f2f2f2">Filesystem      Size  Used Avail Use% Mounted on</tspan></text>
+<text x="323.0" y="188.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#f2f2f2">/dev/nvme1n1    500G  312G  188G  63% /var/lib/postgresql</tspan></text>
+<text x="323.0" y="207.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="13.5" xml:space="preserve"><tspan fill="#f8e45c">postgres@prod-db</tspan><tspan fill="#f2f2f2">:</tspan><tspan fill="#3584e4">~</tspan><tspan fill="#f2f2f2">$ </tspan><tspan fill="#f2f2f2">█</tspan></text>
+<rect x="41.0" y="71.0" width="270.0" height="675.0" fill="#2a2a2a"/>
+<line x1="311.0" y1="71.0" x2="311.0" y2="746.0" stroke="#1a1a1a" stroke-width="1"/>
+<text x="55.0" y="99.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Hosts</text>
+<rect x="269.0" y="80.0" width="30.0" height="28.0" fill="#3584e4" rx="6"/>
+<text x="284.0" y="99.8" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">+</text>
+<rect x="53.0" y="117.0" width="246.0" height="28.0" fill="#343434" rx="6"/>
+<text x="63.0" y="135.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">Tìm host…</text>
+<text x="291.0" y="135.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">Ctrl+Shift+K</text>
+<text x="55.0" y="172.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="700" text-anchor="start" xml:space="preserve">GẦN ĐÂY</text>
+<rect x="55.0" y="189.0" width="28.0" height="28.0" fill="#f66151" rx="7" opacity="0.28"/>
+<text x="69.0" y="207.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f66151" font-weight="700" text-anchor="middle" xml:space="preserve">PR</text>
+<text x="93.0" y="200.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">prod-api</text>
+<text x="93.0" y="216.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">deploy@10.0.3.21</text>
+<circle cx="291.0" cy="203.0" r="4.5" fill="#57e389"/>
+<rect x="55.0" y="235.0" width="28.0" height="28.0" fill="#f8e45c" rx="7" opacity="0.28"/>
+<text x="69.0" y="253.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f8e45c" font-weight="700" text-anchor="middle" xml:space="preserve">ST</text>
+<text x="93.0" y="246.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">staging-web</text>
+<text x="93.0" y="262.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">ubuntu@10.0.8.14</text>
+<text x="297.0" y="246.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">hôm qua</text>
+<text x="55.0" y="294.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="700" text-anchor="start" xml:space="preserve">▾ PRODUCTION</text>
+<text x="297.0" y="294.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">3</text>
+<rect x="55.0" y="311.0" width="28.0" height="28.0" fill="#f66151" rx="7" opacity="0.28"/>
+<text x="69.0" y="329.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f66151" font-weight="700" text-anchor="middle" xml:space="preserve">PR</text>
+<text x="93.0" y="322.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">prod-api</text>
+<text x="93.0" y="338.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">deploy@10.0.3.21</text>
+<circle cx="291.0" cy="325.0" r="4.5" fill="#57e389"/>
+<rect x="47.0" y="349.0" width="258.0" height="44.0" fill="#1f3f66" rx="7"/>
+<rect x="55.0" y="357.0" width="28.0" height="28.0" fill="#f66151" rx="7" opacity="0.28"/>
+<text x="69.0" y="375.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f66151" font-weight="700" text-anchor="middle" xml:space="preserve">PR</text>
+<text x="93.0" y="368.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">prod-db</text>
+<text x="93.0" y="384.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">postgres@10.0.3.40</text>
+<rect x="55.0" y="403.0" width="28.0" height="28.0" fill="#f66151" rx="7" opacity="0.28"/>
+<text x="69.0" y="421.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f66151" font-weight="700" text-anchor="middle" xml:space="preserve">PR</text>
+<text x="93.0" y="414.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">prod-worker</text>
+<text x="93.0" y="430.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">deploy@10.0.3.22</text>
+<text x="55.0" y="462.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="700" text-anchor="start" xml:space="preserve">▸ STAGING</text>
+<text x="297.0" y="462.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">2</text>
+<text x="55.0" y="486.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="700" text-anchor="start" xml:space="preserve">▾ CÁ NHÂN</text>
+<text x="297.0" y="486.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">1</text>
+<rect x="55.0" y="503.0" width="28.0" height="28.0" fill="#57e389" rx="7" opacity="0.28"/>
+<text x="69.0" y="521.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="700" text-anchor="middle" xml:space="preserve">PI</text>
+<text x="93.0" y="514.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">pi-home</text>
+<text x="93.0" y="530.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">pi@192.168.1.50:2222</text>
+<text x="55.0" y="562.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="700" text-anchor="start" xml:space="preserve">CHƯA LƯU</text>
+<text x="297.0" y="562.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="10.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">1</text>
+<rect x="55.0" y="579.0" width="28.0" height="28.0" fill="#a0a0a0" rx="7" opacity="0.28"/>
+<text x="69.0" y="597.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="700" text-anchor="middle" xml:space="preserve">54</text>
+<text x="93.0" y="590.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">54.169.12.7</text>
+<text x="93.0" y="606.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">ubuntu@54.169.12.7</text>
+<rect x="249.0" y="580.0" width="50.0" height="26.0" fill="#444444" rx="6"/>
+<text x="274.0" y="597.1" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Lưu</text>
+<line x1="41.0" y1="706.0" x2="311.0" y2="706.0" stroke="#1a1a1a" stroke-width="1"/>
+<text x="55.0" y="731.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#3584e4" font-weight="400" text-anchor="start" xml:space="preserve">Nhập từ ~/.ssh/config</text>
+<text x="297.0" y="731.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">6 host</text>
+<rect x="326.0" y="361.0" width="244.0" height="212.0" fill="#000" rx="9" opacity="0.35"/>
+<rect x="323.0" y="357.0" width="244.0" height="212.0" fill="#3a3a3a" rx="9" stroke="#4a4a4a" stroke-width="1"/>
+<text x="337.0" y="380.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Kết nối</text>
+<text x="337.0" y="406.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">Kết nối ở tab chia đôi</text>
+<text x="337.0" y="432.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">Chỉ mở Files (không mở shell)</text>
+<line x1="331.0" y1="445.5" x2="559.0" y2="445.5" stroke="#4a4a4a" stroke-width="1"/>
+<text x="337.0" y="467.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">Sửa…</text>
+<text x="337.0" y="493.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">Nhân đôi</text>
+<text x="337.0" y="519.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">Sao chép lệnh ssh</text>
+<line x1="331.0" y1="532.5" x2="559.0" y2="532.5" stroke="#4a4a4a" stroke-width="1"/>
+<text x="337.0" y="554.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f66151" font-weight="400" text-anchor="start" xml:space="preserve">Xoá</text>
+<rect x="41.0" y="746.0" width="1238.0" height="30.0" fill="#303030"/>
+<rect x="41.0" y="756.0" width="1238.0" height="20.0" fill="#303030" rx="12"/>
+<rect x="41.0" y="746.0" width="1238.0" height="12.0" fill="#303030"/>
+<line x1="41.0" y1="746.0" x2="1279.0" y2="746.0" stroke="#1a1a1a" stroke-width="1"/>
+<text x="57.0" y="766.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">CPU</text>
+<text x="87.0" y="766.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">23%</text>
+<polyline points="119.0,768.0 119.0,765.2 122.2,764.5 125.3,764.9 128.5,763.8 131.6,762.1 134.8,762.7 137.9,763.8 141.1,764.1 144.3,761.0 147.4,759.3 150.6,762.4 153.7,763.4 156.9,763.8 160.1,764.2 163.2,763.1 166.4,763.7 169.5,764.6 172.7,765.2 175.8,764.4 179.0,764.8 179.0,768.0" fill="#3584e4" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.18"/>
+<polyline points="119.0,765.2 122.2,764.5 125.3,764.9 128.5,763.8 131.6,762.1 134.8,762.7 137.9,763.8 141.1,764.1 144.3,761.0 147.4,759.3 150.6,762.4 153.7,763.4 156.9,763.8 160.1,764.2 163.2,763.1 166.4,763.7 169.5,764.6 172.7,765.2 175.8,764.4 179.0,764.8" fill="none" stroke="#3584e4" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="119.0" y1="768.0" x2="179.0" y2="768.0" stroke="#4a4a4a" stroke-width="1"/>
+<text x="203.0" y="766.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">RAM</text>
+<text x="235.0" y="766.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">9,1 / 15,5 GB</text>
+<rect x="325.0" y="758.0" width="60.0" height="6.0" fill="#444444" rx="3.0"/>
+<rect x="325.0" y="758.0" width="35.4" height="6.0" fill="#c061cb" rx="3.0"/>
+<text x="409.0" y="766.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">Ổ đĩa /</text>
+<text x="459.0" y="766.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#ffa348" font-weight="600" text-anchor="start" xml:space="preserve">81%</text>
+<rect x="491.0" y="758.0" width="60.0" height="6.0" fill="#444444" rx="3.0"/>
+<rect x="491.0" y="758.0" width="48.6" height="6.0" fill="#ffa348" rx="3.0"/>
+<circle cx="67.0" cy="70.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="67.0" y="74.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<circle cx="41.0" cy="131.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="41.0" y="135.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<circle cx="41.0" cy="169.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="41.0" y="173.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<circle cx="41.0" cy="291.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="41.0" y="295.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<circle cx="41.0" cy="325.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="41.0" y="329.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<circle cx="41.0" cy="559.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="41.0" y="563.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">7</text>
+<circle cx="41.0" cy="726.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="41.0" y="730.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">8</text>
+<circle cx="567.0" cy="375.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="567.0" y="379.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+<circle cx="560.0" cy="70.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="560.0" y="74.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">9</text>
+</svg>

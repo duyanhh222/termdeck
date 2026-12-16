@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=TermDeck
+GenericName=Terminal
+Comment=Terminal kèm theo dõi tài nguyên, dọn rác và truyền file qua SSH
+Comment[en]=Terminal with resource monitor, cleaner and SSH file transfer
+Exec=termdeck
+Icon=com.kiaisoft.termdeck
+Terminal=false
+Categories=System;TerminalEmulator;Monitor;GTK;
+Keywords=terminal;shell;ssh;sftp;monitor;disk;cleaner;process;
+StartupNotify=true
+StartupWMClass=com.kiaisoft.termdeck
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=Cửa sổ mới
+Exec=termdeck --new-window

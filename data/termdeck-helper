@@ -1,0 +1,114 @@
+#!/usr/bin/python3 -I
+"""termdeck-helper: the only code TermDeck runs as root (through pkexec).
+
+Accepts a list of fixed subcommands separated by ';' so one password prompt
+covers a whole cleaning pass. It never accepts a path. Anything else is
+rejected with exit code 2 before doing any work.
+
+    termdeck-helper apt-clean ; journal-vacuum 7 ; crash-clean
+
+Output: one line per subcommand, "<name> ok" or "<name> error <message>".
+"""
+
+import glob
+import os
+import re
+import subprocess
+import sys
+
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"}
+
+
+def run(argv):
+    r = subprocess.run(argv, capture_output=True, text=True, env=ENV)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1:] or ["failed"])
+    return r.stdout
+
+
+def apt_clean():
+    run(["apt-get", "clean"])
+
+
+def apt_autoremove():
+    run(["apt-get", "-y", "autoremove"])
+
+
+def journal_vacuum(days):
+    run(["journalctl", f"--vacuum-time={days}d"])
+
+
+def crash_clean():
+    for f in glob.glob("/var/crash/*"):
+        if os.path.isfile(f) and not os.path.islink(f):
+            os.unlink(f)
+
+
+def snap_remove_old():
+    out = run(["snap", "list", "--all"])
+    for line in out.splitlines()[1:]:
+        cols = line.split()
+        if len(cols) >= 4 and "disabled" in cols[-1]:
+            name, rev = cols[0], cols[2]
+            if re.fullmatch(r"[a-z0-9][a-z0-9-]*", name) and rev.isdigit():
+                run(["snap", "remove", name, f"--revision={rev}"])
+
+
+COMMANDS = {
+    "apt-clean": (apt_clean, 0),
+    "apt-autoremove": (apt_autoremove, 0),
+    "journal-vacuum": (journal_vacuum, 1),
+    "crash-clean": (crash_clean, 0),
+    "snap-remove-old": (snap_remove_old, 0),
+}
+
+
+def parse(argv):
+    """Validate everything first; return [(name, func, args)] or raise ValueError."""
+    jobs, cur = [], []
+    for a in argv + [";"]:
+        if a == ";":
+            if cur:
+                name, args = cur[0], cur[1:]
+                if name not in COMMANDS:
+                    raise ValueError(f"unknown subcommand: {name!r}")
+                func, nargs = COMMANDS[name]
+                if len(args) != nargs:
+                    raise ValueError(f"{name}: expected {nargs} argument(s)")
+                if name == "journal-vacuum":
+                    if not args[0].isdigit() or not 1 <= int(args[0]) <= 365:
+                        raise ValueError("journal-vacuum: days must be 1..365")
+                    args = [int(args[0])]
+                if any(j[0] == name for j in jobs):
+                    raise ValueError(f"{name}: given twice")
+                jobs.append((name, func, args))
+            cur = []
+        else:
+            cur.append(a)
+    if not jobs:
+        raise ValueError("no subcommand")
+    return jobs
+
+
+def main(argv):
+    try:
+        jobs = parse(argv)
+    except ValueError as e:
+        print(f"termdeck-helper: {e}", file=sys.stderr)
+        return 2
+    if os.geteuid() != 0:
+        print("termdeck-helper: must run as root (via pkexec)", file=sys.stderr)
+        return 3
+    rc = 0
+    for name, func, args in jobs:
+        try:
+            func(*args)
+            print(f"{name} ok", flush=True)
+        except Exception as e:
+            print(f"{name} error {e}", flush=True)
+            rc = 1
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

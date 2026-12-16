@@ -1,0 +1,97 @@
+/* TermDeck styles (on top of libadwaita) */
+
+.statusbar {
+  padding: 2px 10px;
+  border-top: 1px solid alpha(currentColor, 0.12);
+  font-size: 0.86em;
+}
+.statusbar .item { padding: 2px 6px; border-radius: 6px; }
+.statusbar .item:hover { background: alpha(currentColor, 0.08); }
+.statusbar levelbar { min-width: 70px; }
+.statusbar levelbar block.filled { border-radius: 3px; }
+
+levelbar.ok block.filled { background-color: @success_color; }
+levelbar.warn block.filled { background-color: @warning_color; }
+levelbar.bad block.filled { background-color: @error_color; }
+levelbar.gray block.filled { background-color: alpha(currentColor, 0.35); }
+levelbar.yellow block.filled { background-color: #e5a50a; }
+levelbar.thin block { min-height: 4px; }
+levelbar.thin trough { min-height: 4px; padding: 0; }
+
+.num-warn { color: @warning_color; font-weight: bold; }
+.num-bad { color: @error_color; font-weight: bold; }
+.dim { opacity: 0.6; }
+.mono { font-family: monospace; }
+.small { font-size: 0.86em; }
+.tiny { font-size: 0.78em; }
+
+.left-sidebar { background: @sidebar_bg_color; color: @sidebar_fg_color;
+                border-right: 1px solid alpha(currentColor, 0.10); }
+.hosts-sidebar { background: transparent; }
+.hosts-sidebar .section-title { font-size: 0.8em; font-weight: bold; opacity: 0.6; padding: 8px 10px 2px 10px; }
+.hosts-sidebar row { border-radius: 8px; margin: 0 6px; }
+
+.card-pad { padding: 10px 12px; }
+.summary-big { font-size: 1.6em; font-weight: 800; }
+
+.host-avatar {
+  min-width: 30px; min-height: 30px; border-radius: 8px;
+  color: white; font-weight: bold; font-size: 0.82em;
+}
+.c0 { background: #e01b24; } .c1 { background: #ff7800; } .c2 { background: #c88800; }
+.c3 { background: #26a269; } .c4 { background: #3584e4; } .c5 { background: #9141ac; }
+.c6 { background: #986a44; } .c7 { background: #77767b; }
+.tab-stripe-0 { box-shadow: inset 0 3px #e01b24; } .tab-stripe-1 { box-shadow: inset 0 3px #ff7800; }
+.tab-stripe-2 { box-shadow: inset 0 3px #c88800; } .tab-stripe-3 { box-shadow: inset 0 3px #26a269; }
+.tab-stripe-4 { box-shadow: inset 0 3px #3584e4; } .tab-stripe-5 { box-shadow: inset 0 3px #9141ac; }
+.tab-stripe-6 { box-shadow: inset 0 3px #986a44; } .tab-stripe-7 { box-shadow: inset 0 3px #77767b; }
+
+.dot { min-width: 8px; min-height: 8px; border-radius: 4px; background: @success_color; }
+.dot.yellow { background: @warning_color; }
+.dot.red { background: @error_color; }
+.dot.gray { background: alpha(currentColor, 0.3); }
+
+.drop-zone {
+  border: 2px dashed @accent_color; border-radius: 10px;
+  background: alpha(@accent_bg_color, 0.12);
+}
+.drop-overlay {
+  background: alpha(@accent_bg_color, 0.85); color: white;
+  border-radius: 12px; padding: 18px 26px; font-weight: bold; font-size: 1.15em;
+}
+
+.badge {
+  border-radius: 6px; padding: 1px 7px; font-size: 0.78em; font-weight: bold;
+}
+.badge.safe { background: alpha(@success_color, 0.18); color: @success_color; }
+.badge.consider { background: alpha(#e5a50a, 0.22); color: #9c6e03; }
+.badge.manual { background: alpha(#ff7800, 0.2); color: #c64600; }
+.badge.admin { background: alpha(currentColor, 0.1); }
+.badge.zombie { background: alpha(@error_color, 0.18); color: @error_color; }
+.badge.orphan { background: alpha(#ff7800, 0.2); color: #c64600; }
+.badge.duplicate { background: alpha(@accent_color, 0.18); color: @accent_color; }
+.badge.sleeping { background: alpha(#9141ac, 0.18); color: #9141ac; }
+
+.alert-pill { background: alpha(@warning_color, 0.2); color: @warning_color; border-radius: 12px; padding: 0 10px; }
+
+columnview row:selected { background: alpha(@accent_bg_color, 0.25); }
+columnview > listview > row > cell { padding: 2px 6px; }
+.error-row { background: alpha(@error_color, 0.1); border-radius: 8px; padding: 6px 8px; }
+.quick-connect { border-radius: 14px; }
+.graph-card { padding: 8px 10px; }
+
+/* breathing room around terminal text, as in GNOME Console */
+vte-terminal { padding: 6px 10px; }
+button.crumb { padding: 2px 6px; min-height: 26px; font-weight: normal; }
+button.crumb.current { font-weight: bold; }
+
+/* vertical tab list (Warp-like) */
+.tab-list row.tab-row { border-radius: 8px; margin: 1px 6px; padding: 0; }
+.tab-list row.tab-row .tab-title { font-weight: 600; }
+.tab-list row.tab-row:selected { background: alpha(@accent_bg_color, 0.22); }
+.tab-list row.tab-row:selected .tab-icon { color: @accent_color; }
+.tab-list .tab-icon.ssh { color: @success_color; }
+.tab-list row.tab-row .tab-close { opacity: 0; min-width: 24px; min-height: 24px; }
+.tab-list row.tab-row:hover .tab-close,
+.tab-list row.tab-row:selected .tab-close { opacity: 0.7; }
+.tab-activity { min-width: 7px; min-height: 7px; border-radius: 4px; background: @accent_bg_color; }

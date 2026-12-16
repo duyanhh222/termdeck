@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="780" viewBox="0 0 640 780">
+<rect width="640" height="780" fill="#15151a"/>
+<rect x="69.0" y="19.0" width="522.0" height="742.0" fill="#2a2a2a" stroke="#4a4a4a" stroke-width="1"/>
+<rect x="70.0" y="20.0" width="520.0" height="740.0" fill="#2a2a2a"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="760.0" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="82.0" y="30.0" width="496.0" height="30.0" fill="#343434" rx="8"/>
+<text x="144.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Monitor</text>
+<text x="268.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Ổ đĩa</text>
+<text x="392.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Dọn dẹp</text>
+<rect x="456.0" y="32.0" width="120.0" height="26.0" fill="#444444" rx="6"/>
+<text x="516.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Files</text>
+<rect x="82.0" y="72.0" width="496.0" height="44.0" fill="#343434" rx="8"/>
+<circle cx="98.0" cy="94.0" r="5" fill="#57e389"/>
+<text x="112.0" y="91.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">deploy@prod-api</text>
+<text x="112.0" y="107.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">10.0.3.21 · dùng chung kết nối của tab 2</text>
+<rect x="490.0" y="80.0" width="76.0" height="28.0" fill="#444444" rx="6"/>
+<text x="528.0" y="98.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Ngắt</text>
+<circle cx="44.0" cy="94.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="98.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="82.0" y="126.0" width="28.0" height="28.0" fill="#343434" rx="6"/>
+<text x="96.0" y="145.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="400" text-anchor="middle" xml:space="preserve">↑</text>
+<rect x="116.0" y="126.0" width="28.0" height="28.0" fill="#343434" rx="6"/>
+<text x="130.0" y="145.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="400" text-anchor="middle" xml:space="preserve">⟳</text>
+<rect x="150.0" y="126.0" width="28.0" height="28.0" fill="#343434" rx="6"/>
+<text x="164.0" y="145.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="400" text-anchor="middle" xml:space="preserve">⌂</text>
+<rect x="184.0" y="126.0" width="272.0" height="28.0" fill="#343434" rx="6"/>
+<text x="194.0" y="144.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">/var/www/app</text>
+<rect x="464.0" y="126.0" width="114.0" height="28.0" fill="#3584e4" rx="6" opacity="0.3"/>
+<text x="521.0" y="144.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">⇄ Theo terminal</text>
+<circle cx="44.0" cy="140.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="144.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="82.0" y="162.0" width="118.0" height="28.0" fill="#3584e4" rx="6"/>
+<text x="141.0" y="180.3" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">↑ Tải lên</text>
+<rect x="208.0" y="162.0" width="118.0" height="28.0" fill="#444444" rx="6"/>
+<text x="267.0" y="180.3" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">↓ Tải về</text>
+<rect x="334.0" y="162.0" width="118.0" height="28.0" fill="#444444" rx="6"/>
+<text x="393.0" y="180.3" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Thư mục mới</text>
+<rect x="460.0" y="162.0" width="118.0" height="28.0" fill="#444444" rx="6"/>
+<text x="519.0" y="180.3" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Hiện file ẩn</text>
+<circle cx="44.0" cy="176.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="180.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<text x="84.0" y="214.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Tên ▴</text>
+<text x="482.0" y="214.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="600" text-anchor="end" xml:space="preserve">Kích thước</text>
+<text x="576.0" y="214.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="600" text-anchor="end" xml:space="preserve">Sửa lúc</text>
+<line x1="82.0" y1="222.0" x2="578.0" y2="222.0" stroke="#4a4a4a" stroke-width="1"/>
+<rect x="86.0" y="234.0" width="15.0" height="11.0" fill="#3584e4" rx="2"/>
+<rect x="86.0" y="232.0" width="7.0" height="4.0" fill="#3584e4" rx="1"/>
+<text x="110.0" y="244.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">config</text>
+<text x="482.0" y="244.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">—</text>
+<text x="576.0" y="244.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">02/12 09:14</text>
+<rect x="86.0" y="261.0" width="15.0" height="11.0" fill="#3584e4" rx="2"/>
+<rect x="86.0" y="259.0" width="7.0" height="4.0" fill="#3584e4" rx="1"/>
+<text x="110.0" y="271.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">logs</text>
+<text x="482.0" y="271.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">—</text>
+<text x="576.0" y="271.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">16/12 13:58</text>
+<rect x="86.0" y="288.0" width="15.0" height="11.0" fill="#3584e4" rx="2"/>
+<rect x="86.0" y="286.0" width="7.0" height="4.0" fill="#3584e4" rx="1"/>
+<text x="110.0" y="298.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">node_modules</text>
+<text x="482.0" y="298.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">—</text>
+<text x="576.0" y="298.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">11/12 17:02</text>
+<rect x="86.0" y="315.0" width="15.0" height="11.0" fill="#3584e4" rx="2"/>
+<rect x="86.0" y="313.0" width="7.0" height="4.0" fill="#3584e4" rx="1"/>
+<text x="110.0" y="325.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">src</text>
+<text x="482.0" y="325.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">—</text>
+<text x="576.0" y="325.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">15/12 22:40</text>
+<rect x="88.0" y="340.0" width="11.0" height="14.0" fill="none" rx="1.5" stroke="#a0a0a0" stroke-width="1.3"/>
+<text x="110.0" y="352.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">.env</text>
+<text x="482.0" y="352.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,2 KB</text>
+<text x="576.0" y="352.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">02/12 09:10</text>
+<rect x="88.0" y="367.0" width="11.0" height="14.0" fill="none" rx="1.5" stroke="#a0a0a0" stroke-width="1.3"/>
+<text x="110.0" y="379.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">app.log</text>
+<text x="482.0" y="379.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">48 MB</text>
+<text x="576.0" y="379.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">16/12 14:01</text>
+<rect x="76.0" y="388.0" width="508.0" height="27.0" fill="#1f3f66" rx="6"/>
+<circle cx="44.0" cy="401.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="405.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="88.0" y="394.0" width="11.0" height="14.0" fill="none" rx="1.5" stroke="#a0a0a0" stroke-width="1.3"/>
+<text x="110.0" y="406.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">backup-2026-12-15.sql.gz</text>
+<text x="482.0" y="406.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,3 GB</text>
+<text x="576.0" y="406.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">15/12 03:00</text>
+<rect x="88.0" y="421.0" width="11.0" height="14.0" fill="none" rx="1.5" stroke="#a0a0a0" stroke-width="1.3"/>
+<text x="110.0" y="433.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">docker-compose.yml</text>
+<text x="482.0" y="433.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">2,4 KB</text>
+<text x="576.0" y="433.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">28/11 10:22</text>
+<rect x="88.0" y="448.0" width="11.0" height="14.0" fill="none" rx="1.5" stroke="#a0a0a0" stroke-width="1.3"/>
+<text x="110.0" y="460.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">package.json</text>
+<text x="482.0" y="460.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,9 KB</text>
+<text x="576.0" y="460.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">11/12 17:01</text>
+<rect x="82.0" y="228.0" width="496.0" height="237.0" fill="#3584e4" rx="10" opacity="0.16"/>
+<rect x="82.0" y="228.0" width="496.0" height="237.0" fill="none" rx="10" stroke="#3584e4" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="130.0" y="327.5" width="280.0" height="38.0" fill="#16304f" rx="19" stroke="#3584e4" stroke-width="1"/>
+<text x="270.0" y="351.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Thả để tải lên /var/www/app</text>
+<line x1="70.0" y1="570.0" x2="590.0" y2="570.0" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84.0" y="592.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Truyền file</text>
+<text x="162.0" y="592.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">1 đang chạy · 1 xong · 1 lỗi</text>
+<text x="576.0" y="592.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#3584e4" font-weight="400" text-anchor="end" xml:space="preserve">Xoá mục đã xong</text>
+<circle cx="44.0" cy="588.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="592.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="82.0" y="604.0" width="496.0" height="48.0" fill="#343434" rx="8"/>
+<text x="94.0" y="623.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#3584e4" font-weight="700" text-anchor="start" xml:space="preserve">↓</text>
+<text x="112.0" y="623.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">backup-2026-12-15.sql.gz</text>
+<text x="544.0" y="623.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="end" xml:space="preserve">62% · 11,2 MB/s · còn 0:45</text>
+<text x="562.0" y="624.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">×</text>
+<rect x="94.0" y="635.0" width="472.0" height="6.0" fill="#444444" rx="3.0"/>
+<rect x="94.0" y="635.0" width="292.6" height="6.0" fill="#3584e4" rx="3.0"/>
+<rect x="82.0" y="658.0" width="496.0" height="34.0" fill="#343434" rx="8"/>
+<text x="94.0" y="680.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#57e389" font-weight="700" text-anchor="start" xml:space="preserve">↑</text>
+<text x="112.0" y="680.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">dist.tar.gz</text>
+<text x="566.0" y="680.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#57e389" font-weight="400" text-anchor="end" xml:space="preserve">✓ 84 MB · 6 giây</text>
+<rect x="82.0" y="698.0" width="496.0" height="34.0" fill="#343434" rx="8"/>
+<text x="94.0" y="720.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#f66151" font-weight="700" text-anchor="start" xml:space="preserve">↑</text>
+<text x="112.0" y="720.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="start" xml:space="preserve">nginx.conf</text>
+<text x="192.0" y="720.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#f66151" font-weight="400" text-anchor="start" xml:space="preserve">Permission denied</text>
+<rect x="496.0" y="703.0" width="70.0" height="24.0" fill="#444444" rx="6"/>
+<text x="531.0" y="719.1" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Thử lại</text>
+<circle cx="44.0" cy="715.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="719.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+</svg>

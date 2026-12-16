@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="560" viewBox="0 0 1320 560">
+<rect width="1320" height="560" fill="#15151a"/>
+<text x="40.0" y="40.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Máy của bạn (TermDeck)</text>
+<rect x="30.0" y="54.0" width="800.0" height="476.0" fill="none" rx="14" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="900.0" y="40.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Server</text>
+<rect x="890.0" y="54.0" width="400.0" height="476.0" fill="none" rx="14" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="60.0" y="84.0" width="330.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="225.0" y="108.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Tab terminal (VTE)</text>
+<text x="225.0" y="129.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">bash + shell hook của TermDeck</text>
+<text x="225.0" y="146.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">bạn gõ:  ssh prod-api</text>
+<rect x="470.0" y="84.0" width="330.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="635.0" y="108.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Hàm bọc ssh()</text>
+<text x="635.0" y="129.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">thêm ControlMaster=auto, ControlPersist=10m</text>
+<text x="635.0" y="146.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">ControlPath=$XDG_RUNTIME_DIR/termdeck/cm-%C</text>
+<rect x="470.0" y="232.0" width="330.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="635.0" y="256.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Tiến trình ssh (master)</text>
+<text x="635.0" y="277.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">giữ 1 kết nối TCP đã xác thực</text>
+<text x="635.0" y="294.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">mở socket  cm-3f9a…  trên máy bạn</text>
+<rect x="60.0" y="232.0" width="330.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="225.0" y="256.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">SshWatcher</text>
+<text x="225.0" y="277.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">mỗi 1 giây: tiến trình foreground của tab</text>
+<text x="225.0" y="294.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">là ssh?  →  đọc host từ /proc/&lt;pid&gt;/cmdline</text>
+<rect x="60.0" y="400.0" width="330.0" height="100.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="225.0" y="424.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Panel Files + hàng đợi truyền</text>
+<text x="225.0" y="445.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">paramiko SFTPClient</text>
+<text x="225.0" y="462.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">đọc/ghi qua stdin/stdout của tiến trình con</text>
+<rect x="470.0" y="400.0" width="330.0" height="100.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="635.0" y="424.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Tiến trình ssh (slave)</text>
+<text x="635.0" y="445.0" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">ssh -S cm-3f9a… -s prod-api sftp</text>
+<text x="635.0" y="462.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">không hỏi mật khẩu, không bắt tay lại</text>
+<rect x="930.0" y="232.0" width="320.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="1090.0" y="256.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">sshd</text>
+<text x="1090.0" y="277.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">1 kết nối, nhiều kênh (channel)</text>
+<rect x="930.0" y="84.0" width="320.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="1090.0" y="108.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Kênh 1: shell</text>
+<text x="1090.0" y="129.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">bash của bạn trên server</text>
+<rect x="930.0" y="400.0" width="320.0" height="100.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="1090.0" y="424.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">Kênh 2..n: sftp-server</text>
+<text x="1090.0" y="445.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">liệt kê, tải lên, tải về, đổi tên, xoá</text>
+<line x1="390.0" y1="130.0" x2="468.0" y2="130.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<polyline points="459.9,133.9 468.0,130.0 459.9,126.1" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="430.0" cy="130.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="430.0" y="134.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<line x1="635.0" y1="176.0" x2="635.0" y2="230.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<polyline points="631.1,221.9 635.0,230.0 638.9,221.9" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="635.0" cy="204.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="635.0" y="208.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<line x1="800.0" y1="278.0" x2="928.0" y2="278.0" stroke="#3584e4" stroke-width="2.5"/>
+<polyline points="919.9,281.9 928.0,278.0 919.9,274.1" fill="none" stroke="#3584e4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="864.0" cy="278.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="864.0" y="282.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<line x1="1090.0" y1="232.0" x2="1090.0" y2="178.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<polyline points="1093.9,186.1 1090.0,178.0 1086.1,186.1" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="225.0" y1="176.0" x2="225.0" y2="230.0" stroke="#a0a0a0" stroke-width="1.8" stroke-dasharray="5 4"/>
+<polyline points="221.1,221.9 225.0,230.0 228.9,221.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="225.0" cy="204.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="225.0" y="208.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<line x1="225.0" y1="324.0" x2="225.0" y2="398.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<polyline points="221.1,389.9 225.0,398.0 228.9,389.9" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="225.0" cy="362.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="225.0" y="366.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<line x1="390.0" y1="450.0" x2="468.0" y2="450.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<polyline points="459.9,453.9 468.0,450.0 459.9,446.1" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="430.0" cy="450.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="430.0" y="454.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+<line x1="635.0" y1="400.0" x2="635.0" y2="326.0" stroke="#3584e4" stroke-width="2.5"/>
+<polyline points="638.9,334.1 635.0,326.0 631.1,334.1" fill="none" stroke="#3584e4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="635.0" cy="362.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="635.0" y="366.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">7</text>
+<line x1="1090.0" y1="324.0" x2="1090.0" y2="398.0" stroke="#f2f2f2" stroke-width="1.8"/>
+<polyline points="1086.1,389.9 1090.0,398.0 1093.9,389.9" fill="none" stroke="#f2f2f2" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="1090.0" cy="362.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="1090.0" y="366.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">8</text>
+</svg>

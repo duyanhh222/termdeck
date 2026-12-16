@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -I
+"""Entry point ssh runs as SSH_ASKPASS. See termdeck/ssh/askpass.py."""
+import os
+import sys
+
+_repo = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+if os.path.isfile(os.path.join(_repo, "termdeck", "__init__.py")):
+    sys.path.insert(0, _repo)
+
+from termdeck.ssh.askpass import main  # noqa: E402
+
+sys.exit(main())

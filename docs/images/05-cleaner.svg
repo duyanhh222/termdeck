@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="740" viewBox="0 0 640 740">
+<rect width="640" height="740" fill="#15151a"/>
+<rect x="69.0" y="19.0" width="522.0" height="702.0" fill="#2a2a2a" stroke="#4a4a4a" stroke-width="1"/>
+<rect x="70.0" y="20.0" width="520.0" height="700.0" fill="#2a2a2a"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="720.0" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="82.0" y="30.0" width="496.0" height="30.0" fill="#343434" rx="8"/>
+<text x="144.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Monitor</text>
+<text x="268.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Ổ đĩa</text>
+<rect x="332.0" y="32.0" width="120.0" height="26.0" fill="#444444" rx="6"/>
+<text x="392.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Dọn dẹp</text>
+<text x="516.0" y="50.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Files</text>
+<rect x="82.0" y="72.0" width="103.2" height="26.0" fill="#3584e4" rx="13" opacity="0.25"/>
+<text x="133.6" y="89.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Dữ liệu rác</text>
+<text x="271.6" y="89.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">Tiến trình thừa (5)</text>
+<circle cx="44.0" cy="85.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="89.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="82.0" y="108.0" width="496.0" height="74.0" fill="#343434" rx="8"/>
+<text x="94.0" y="136.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="16" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Tìm thấy 14,8 GB có thể dọn</text>
+<text x="94.0" y="158.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">Đang chọn 9,6 GB · quét lúc 14:02 · 6,8 giây</text>
+<rect x="482.0" y="130.0" width="84.0" height="30.0" fill="#3584e4" rx="6"/>
+<text x="524.0" y="149.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">⟳ Quét</text>
+<circle cx="44.0" cy="145.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="149.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="84.0" y="201.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="87.5,209.5 90.8,212.5 96.5,205.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="108.0" y="213.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="213.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Thùng rác</text>
+<text x="494.0" y="213.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,2 GB</text>
+<rect x="517.2" y="200.0" width="58.8" height="18.0" fill="#57e389" rx="9" opacity="0.22"/>
+<text x="546.6" y="213.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="600" text-anchor="middle" xml:space="preserve">An toàn</text>
+<rect x="84.0" y="231.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="87.5,239.5 90.8,242.5 96.5,235.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="108.0" y="243.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="243.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Thumbnail cache</text>
+<text x="494.0" y="243.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">340 MB</text>
+<rect x="517.2" y="230.0" width="58.8" height="18.0" fill="#57e389" rx="9" opacity="0.22"/>
+<text x="546.6" y="243.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="600" text-anchor="middle" xml:space="preserve">An toàn</text>
+<rect x="84.0" y="261.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="87.5,269.5 90.8,272.5 96.5,265.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="108.0" y="273.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="273.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">APT cache và gói thừa</text>
+<rect x="279.0" y="260.0" width="45.9" height="18.0" fill="#3584e4" rx="9" opacity="0.22"/>
+<text x="301.9" y="273.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#3584e4" font-weight="600" text-anchor="middle" xml:space="preserve">admin</text>
+<text x="494.0" y="273.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">2,1 GB</text>
+<rect x="517.2" y="260.0" width="58.8" height="18.0" fill="#57e389" rx="9" opacity="0.22"/>
+<text x="546.6" y="273.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="600" text-anchor="middle" xml:space="preserve">An toàn</text>
+<circle cx="44.0" cy="269.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="273.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="84.0" y="291.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="87.5,299.5 90.8,302.5 96.5,295.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="108.0" y="303.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="303.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Journal log cũ hơn 7 ngày</text>
+<rect x="307.0" y="290.0" width="45.9" height="18.0" fill="#3584e4" rx="9" opacity="0.22"/>
+<text x="329.9" y="303.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#3584e4" font-weight="600" text-anchor="middle" xml:space="preserve">admin</text>
+<text x="494.0" y="303.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,8 GB</text>
+<rect x="517.2" y="290.0" width="58.8" height="18.0" fill="#57e389" rx="9" opacity="0.22"/>
+<text x="546.6" y="303.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="600" text-anchor="middle" xml:space="preserve">An toàn</text>
+<rect x="84.0" y="321.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="87.5,329.5 90.8,332.5 96.5,325.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="108.0" y="333.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="333.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Bản snap cũ (disabled)</text>
+<rect x="286.0" y="320.0" width="45.9" height="18.0" fill="#3584e4" rx="9" opacity="0.22"/>
+<text x="308.9" y="333.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#3584e4" font-weight="600" text-anchor="middle" xml:space="preserve">admin</text>
+<text x="494.0" y="333.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">2,9 GB</text>
+<rect x="517.2" y="320.0" width="58.8" height="18.0" fill="#57e389" rx="9" opacity="0.22"/>
+<text x="546.6" y="333.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="600" text-anchor="middle" xml:space="preserve">An toàn</text>
+<rect x="84.0" y="351.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="87.5,359.5 90.8,362.5 96.5,355.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="108.0" y="363.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▾</text>
+<text x="124.0" y="363.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Cache pip / npm / yarn</text>
+<text x="494.0" y="363.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,26 GB</text>
+<rect x="517.2" y="350.0" width="58.8" height="18.0" fill="#57e389" rx="9" opacity="0.22"/>
+<text x="546.6" y="363.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#57e389" font-weight="600" text-anchor="middle" xml:space="preserve">An toàn</text>
+<circle cx="44.0" cy="359.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="363.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="110.0" y="381.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="113.5,389.5 116.8,392.5 122.5,385.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="136.0" y="393.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">npm   ~/.npm/_cacache</text>
+<text x="494.0" y="393.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">720 MB</text>
+<rect x="110.0" y="411.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="113.5,419.5 116.8,422.5 122.5,415.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="136.0" y="423.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">pip   ~/.cache/pip</text>
+<text x="494.0" y="423.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">310 MB</text>
+<rect x="110.0" y="441.0" width="16.0" height="16.0" fill="#3584e4" rx="4"/>
+<polyline points="113.5,449.5 116.8,452.5 122.5,445.8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="136.0" y="453.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">yarn  ~/.cache/yarn</text>
+<text x="494.0" y="453.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">230 MB</text>
+<rect x="84.0" y="471.0" width="16.0" height="16.0" fill="none" rx="4" stroke="#a0a0a0" stroke-width="1.5"/>
+<text x="108.0" y="483.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="483.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Cache trình duyệt</text>
+<text x="494.0" y="483.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,9 GB</text>
+<rect x="510.8" y="470.0" width="65.2" height="18.0" fill="#f8e45c" rx="9" opacity="0.22"/>
+<text x="543.4" y="483.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f8e45c" font-weight="600" text-anchor="middle" xml:space="preserve">Cân nhắc</text>
+<circle cx="44.0" cy="479.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="483.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="84.0" y="501.0" width="16.0" height="16.0" fill="none" rx="4" stroke="#a0a0a0" stroke-width="1.5"/>
+<text x="108.0" y="513.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="513.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">~/.cache không dùng &gt; 30 ngày</text>
+<text x="494.0" y="513.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">2,2 GB</text>
+<rect x="510.8" y="500.0" width="65.2" height="18.0" fill="#f8e45c" rx="9" opacity="0.22"/>
+<text x="543.4" y="513.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#f8e45c" font-weight="600" text-anchor="middle" xml:space="preserve">Cân nhắc</text>
+<rect x="84.0" y="531.0" width="16.0" height="16.0" fill="none" rx="4" stroke="#a0a0a0" stroke-width="1.5"/>
+<text x="108.0" y="543.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">▸</text>
+<text x="124.0" y="543.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="start" xml:space="preserve">Docker image / volume treo</text>
+<text x="494.0" y="543.5" font-family="'Ubuntu Mono', 'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Noto Sans Mono', monospace" font-size="12.5" fill="#f2f2f2" font-weight="400" text-anchor="end" xml:space="preserve">1,1 GB</text>
+<rect x="510.8" y="530.0" width="65.2" height="18.0" fill="#ffa348" rx="9" opacity="0.22"/>
+<text x="543.4" y="543.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#ffa348" font-weight="600" text-anchor="middle" xml:space="preserve">Chọn tay</text>
+<line x1="70.0" y1="676.0" x2="590.0" y2="676.0" stroke="#1a1a1a" stroke-width="1"/>
+<text x="84.0" y="703.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="start" xml:space="preserve">Đã chọn 6 nhóm · 9,6 GB</text>
+<rect x="468.0" y="684.0" width="110.0" height="28.0" fill="#c01c28" rx="6"/>
+<text x="523.0" y="702.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Dọn 9,6 GB</text>
+<rect x="376.0" y="684.0" width="84.0" height="28.0" fill="#444444" rx="6"/>
+<text x="418.0" y="702.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Xem trước</text>
+<circle cx="44.0" cy="698.0" r="11" fill="#ffa348" stroke="#15151a" stroke-width="2"/>
+<text x="44.0" y="702.5" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1a1a1a" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+</svg>

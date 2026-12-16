@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="600" viewBox="0 0 1320 600">
+<rect width="1320" height="600" fill="#15151a"/>
+<rect x="30.0" y="30.0" width="1260.0" height="150.0" fill="none" rx="14" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="30.0" y="220.0" width="1260.0" height="190.0" fill="none" rx="14" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="30.0" y="450.0" width="1260.0" height="120.0" fill="none" rx="14" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="145.0" y1="164.0" x2="145.0" y2="260.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="141.1,251.9 145.0,260.0 148.9,251.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="145.0" y1="398.0" x2="145.0" y2="490.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="141.1,481.9 145.0,490.0 148.9,481.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="350.0" y1="164.0" x2="350.0" y2="260.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="346.1,251.9 350.0,260.0 353.9,251.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="350.0" y1="398.0" x2="350.0" y2="490.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="346.1,481.9 350.0,490.0 353.9,481.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="555.0" y1="164.0" x2="555.0" y2="260.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="551.1,251.9 555.0,260.0 558.9,251.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="555.0" y1="398.0" x2="555.0" y2="490.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="551.1,481.9 555.0,490.0 558.9,481.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="760.0" y1="164.0" x2="760.0" y2="260.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="756.1,251.9 760.0,260.0 763.9,251.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="760.0" y1="398.0" x2="760.0" y2="490.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="756.1,481.9 760.0,490.0 763.9,481.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="965.0" y1="164.0" x2="965.0" y2="260.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="961.1,251.9 965.0,260.0 968.9,251.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="965.0" y1="398.0" x2="965.0" y2="490.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="961.1,481.9 965.0,490.0 968.9,481.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1170.0" y1="164.0" x2="1170.0" y2="260.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="1166.1,251.9 1170.0,260.0 1173.9,251.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1170.0" y1="398.0" x2="1170.0" y2="490.0" stroke="#a0a0a0" stroke-width="1.8"/>
+<polyline points="1166.1,481.9 1170.0,490.0 1173.9,481.9" fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="44.0" y="40.0" width="494.8" height="24.0" fill="#15151a"/>
+<text x="50.0" y="56.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Giao diện (GTK4 / libadwaita) — termdeck/ui, termdeck/window.py</text>
+<rect x="44.0" y="230.0" width="456.8" height="24.0" fill="#15151a"/>
+<text x="50.0" y="246.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Dịch vụ (Python thuần, không import GTK, test bằng pytest)</text>
+<rect x="44.0" y="460.0" width="76.8" height="24.0" fill="#15151a"/>
+<text x="50.0" y="476.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="start" xml:space="preserve">Hệ thống</text>
+<rect x="50.0" y="70.0" width="190.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="145.0" y="94.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">TerminalTab</text>
+<text x="145.0" y="115.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">VTE, tab, chia đôi</text>
+<text x="145.0" y="132.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">kéo thả file</text>
+<rect x="255.0" y="70.0" width="190.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="350.0" y="94.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">MonitorPanel · StatusBar</text>
+<text x="350.0" y="115.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">biểu đồ, bảng tiến trình</text>
+<text x="350.0" y="132.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">cảnh báo</text>
+<rect x="460.0" y="70.0" width="190.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="555.0" y="94.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">DiskPanel</text>
+<text x="555.0" y="115.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">phân vùng, cây thư mục</text>
+<rect x="665.0" y="70.0" width="190.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="760.0" y="94.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">CleanerPanel · Dữ liệu rác</text>
+<text x="760.0" y="115.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">quét, xem trước, dọn</text>
+<rect x="870.0" y="70.0" width="190.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="965.0" y="94.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">CleanerPanel · Tiến trình</text>
+<text x="965.0" y="115.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">gợi ý tiến trình thừa</text>
+<rect x="1075.0" y="70.0" width="190.0" height="92.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="1170.0" y="94.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">FilesPanel</text>
+<text x="1170.0" y="115.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">duyệt file remote</text>
+<text x="1170.0" y="132.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">hàng đợi truyền</text>
+<rect x="50.0" y="262.0" width="190.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="145.0" y="286.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">ShellHook / SshWatcher</text>
+<text x="145.0" y="307.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">bọc ssh, phát hiện host</text>
+<rect x="255.0" y="262.0" width="190.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="350.0" y="286.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">ProcessSampler</text>
+<text x="350.0" y="307.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">lấy mẫu 2 giây</text>
+<text x="350.0" y="324.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">gộp theo ứng dụng</text>
+<rect x="460.0" y="262.0" width="190.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="555.0" y="286.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">DiskScanner</text>
+<text x="555.0" y="307.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">quét thư mục, huỷ được</text>
+<text x="555.0" y="324.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">cache kết quả</text>
+<rect x="665.0" y="262.0" width="190.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="760.0" y="286.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">CleanerEngine</text>
+<text x="760.0" y="307.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">rules.py: danh sách</text>
+<text x="760.0" y="324.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">đường dẫn cho phép</text>
+<rect x="870.0" y="262.0" width="190.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="965.0" y="286.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">IdleDetector</text>
+<text x="965.0" y="307.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">zombie, mồ côi</text>
+<text x="965.0" y="324.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">ngủ lâu, trùng</text>
+<rect x="1075.0" y="262.0" width="190.0" height="92.0" fill="#1f3f66" rx="10" stroke="#3584e4" stroke-width="1.5"/>
+<text x="1170.0" y="286.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f2f2f2" font-weight="700" text-anchor="middle" xml:space="preserve">SshMux / SftpClient</text>
+<text x="1170.0" y="307.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">TransferQueue</text>
+<text x="1170.0" y="324.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="11.5" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">tiếp tục khi đứt</text>
+<rect x="50.0" y="368.0" width="1215.0" height="28.0" fill="#343434" rx="8"/>
+<text x="657.0" y="387.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#a0a0a0" font-weight="400" text-anchor="middle" xml:space="preserve">EventBus: dịch vụ chạy ở luồng nền, đẩy kết quả về luồng UI bằng GLib.idle_add — UI không bao giờ bị đứng</text>
+<rect x="50.0" y="492.0" width="190.0" height="56.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="145.0" y="525.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">PTY / bash</text>
+<rect x="255.0" y="492.0" width="190.0" height="56.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="350.0" y="525.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">psutil  ·  /proc</text>
+<rect x="460.0" y="492.0" width="190.0" height="56.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="555.0" y="525.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Hệ thống file · Gio</text>
+<rect x="665.0" y="492.0" width="190.0" height="56.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="760.0" y="525.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">pkexec termdeck-helper</text>
+<rect x="870.0" y="492.0" width="190.0" height="56.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="965.0" y="525.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">Tín hiệu (os.kill)</text>
+<rect x="1075.0" y="492.0" width="190.0" height="56.0" fill="#343434" rx="10" stroke="#4a4a4a" stroke-width="1.5"/>
+<text x="1170.0" y="525.0" font-family="Ubuntu, 'Ubuntu Sans', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="12.5" fill="#f2f2f2" font-weight="600" text-anchor="middle" xml:space="preserve">OpenSSH (ssh, sftp)</text>
+</svg>
