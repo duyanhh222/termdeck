@@ -19,6 +19,9 @@ from termdeck.ui.widgets import (Column, Graph, TreeTable, fmt_cpu, label, level
 PROTECTED_NAMES = {"systemd", "gnome-shell", "Xorg", "Xwayland", "pipewire", "pipewire-pulse",
                    "dbus-daemon", "dbus-broker", "gnome-session-b", "gdm-wayland-ses",
                    "gdm-x-session"}
+# other users' (mostly root's) processes whose death takes the session or the machine down
+ROOT_PROTECTED_PREFIXES = ("systemd", "gdm", "dbus", "polkit", "login", "init", "NetworkManager",
+                           "wpa_supplicant", "udisksd", "accounts-daemon")
 
 
 _theme = None
@@ -360,7 +363,9 @@ class MonitorPanel(Gtk.Box):
                 out.add(pane.pid)
         if self.snap:
             for p in self.snap.procs.values():
-                if p.name in PROTECTED_NAMES:
+                # the session's own plumbing, and kernel threads (children of kthreadd, PID 2)
+                if (p.name in PROTECTED_NAMES or p.pid == 2 or p.ppid == 2
+                        or (not p.mine and p.name.startswith(ROOT_PROTECTED_PREFIXES))):
                     out.add(p.pid)
         return out
 
@@ -370,7 +375,10 @@ class MonitorPanel(Gtk.Box):
     def _killable(self, d) -> bool:
         prot = self.protected_pids()
         procs = self._procs_of(d)
-        return bool(procs) and all(p.mine and p.pid not in prot for p in procs)
+        return bool(procs) and all(p.pid not in prot for p in procs)
+
+    def _needs_admin(self, d) -> bool:
+        return any(not p.mine for p in self._procs_of(d))
 
     def _name_of(self, d) -> str:
         return d.name if isinstance(d, Group) else f"{self.title_of(d)} (PID {d.pid})"
@@ -378,10 +386,20 @@ class MonitorPanel(Gtk.Box):
     def _kill(self, d, force=False):
         procs = self._procs_of(d)
         name = self._name_of(d)
+        refresh = self.window.app.sampler.refresh_now
+        if self._needs_admin(d) and not force:
+            owners = ", ".join(sorted({p.user for p in procs if not p.mine}))
+            dialogs.confirm(self.window, f"Kết thúc {name}?",
+                            f"Tiến trình này thuộc người dùng khác ({owners}), có thể là dịch vụ hệ thống. "
+                            "Bạn sẽ được hỏi mật khẩu admin.", "Kết thúc",
+                            lambda: dialogs.terminate(self.window, procs, name, refresh))
+            return
         if force:
             dialogs.confirm(self.window, f"Buộc dừng {name}?",
-                            "Tiến trình bị dừng ngay, dữ liệu chưa lưu của nó sẽ mất.",
-                            "Buộc dừng", lambda: dialogs.send_signal(self.window, procs, signal.SIGKILL, name))
+                            "Tiến trình bị dừng ngay, dữ liệu chưa lưu của nó sẽ mất."
+                            + (" Bạn sẽ được hỏi mật khẩu admin." if self._needs_admin(d) else ""),
+                            "Buộc dừng",
+                            lambda: dialogs.send_signal(self.window, procs, signal.SIGKILL, name, refresh))
             return
         if isinstance(d, Group):
             dialogs.confirm(self.window, f"Kết thúc {len(procs)} tiến trình của {d.name}?",
@@ -409,7 +427,7 @@ class MonitorPanel(Gtk.Box):
         ok = self._killable(d)
         p = d.main if isinstance(d, Group) else d
         stopped = p.status == "stopped"
-        admin = "" if ok else "  (cần quyền admin)" if not p.mine else "  (được bảo vệ)"
+        admin = "  (được bảo vệ)" if not ok else "  (cần quyền admin)" if self._needs_admin(d) else ""
         items = [
             ("Kết thúc (SIGTERM)" + admin, (lambda: self._kill(d)) if ok else None),
             ("Buộc dừng (SIGKILL)" + admin, (lambda: self._kill(d, True)) if ok else None),

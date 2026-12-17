@@ -48,6 +48,9 @@ def build(shell: str, hook_enabled: bool, extra_env: dict[str, str] | None = Non
           persist_minutes: int = 10) -> tuple[list[str], list[str], bool]:
     """Return (argv, envv, hooked)."""
     env = dict(os.environ)
+    from termdeck.terminal.ime import InlineIme
+    if InlineIme.env_module:        # taken out of our own environment by InlineIme
+        env["GTK_IM_MODULE"] = InlineIme.env_module
     for k in ("TERMDECK_AUTORUN", "TERMDECK_ASKPASS_TICKET", "SSH_ASKPASS_REQUIRE"):
         env.pop(k, None)
     env["TERM"] = "xterm-256color"

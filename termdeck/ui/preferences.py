@@ -39,6 +39,9 @@ class Preferences(Adw.PreferencesDialog):
         self._entry(g, "Shell (trống = $SHELL)", "terminal", "shell")
         self._spin(g, "Số dòng cuộn ngược", "terminal", "scrollback", 100, 1000000, 1000)
         self._switch(g, "Bôi đen tự sao chép", "terminal", "copy_on_select")
+        self._switch(g, "Gõ tiếng Việt trực tiếp", "terminal", "inline_ime",
+                     "Chữ đang gõ được gửi ngay vào terminal, không còn gạch chân chờ hết từ. "
+                     "Tắt nếu dùng bộ gõ tiếng Trung, Nhật, Hàn.")
         self._switch(g, "Hỏi trước khi dán nhiều dòng", "terminal", "confirm_multiline_paste")
         self._switch(g, "Thông báo khi lệnh dài kết thúc", "terminal", "notify_long_commands")
         self._spin(g, "Ngưỡng lệnh dài (giây)", "terminal", "long_command_seconds", 5, 3600)

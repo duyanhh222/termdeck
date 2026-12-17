@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import time
 
 from typing import Any, Callable
 
@@ -440,6 +441,84 @@ class TreeTable(Gtk.ScrolledWindow):
             if self.row_of(self.sort_model.get_item(i)) is row:
                 self.selection.select_item(i, True)
                 return
+
+    # ------------------------------------------------ rubberband + drag-out
+    def enable_drag_select(self, activate: Callable[[Row], None],
+                           drag_content: Callable[[], Any] | None = None,
+                           drag_done: Callable[[], None] | None = None) -> None:
+        """Rubberband selection that coexists with dragging rows out.
+
+        GTK's rubberband claims every pointer drag inside the list, so a
+        DragSource would never fire. A capture-phase gesture decides per press:
+        a plain press on an already-selected row is ours (drag out, or on
+        release collapse the selection / activate on double click); anything
+        else is left to GTK (click, Ctrl/Shift click, rubberband).
+        """
+        self._activate_cb, self._drag_content, self._drag_done = activate, drag_content, drag_done
+        self._press_row: Row | None = None
+        self._press_started = False
+        self._last_press: tuple[Row | None, float] = (None, 0.0)
+        self._drag = None
+        self.view.set_enable_rubberband(True)
+        g = Gtk.GestureDrag(button=1, propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        g.connect("drag-begin", self._ds_press)
+        g.connect("drag-update", self._ds_move)
+        g.connect("drag-end", self._ds_release)
+        self.view.add_controller(g)
+
+    def _ds_press(self, g, x, y):
+        prev_row, prev_t = self._last_press
+        now = time.monotonic()
+        row = self.row_at(x, y)
+        self._last_press = (row, now)
+        self._press_row, self._press_started = None, False
+        mods = g.get_current_event_state() & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK)
+        if row is None or mods or row not in self.selected_rows():
+            g.set_state(Gtk.EventSequenceState.DENIED)
+            return
+        dbl = (Gtk.Settings.get_default().get_property("gtk-double-click-time") or 400) / 1000
+        self._press_double = prev_row is row and now - prev_t <= dbl
+        self._press_row = row
+        g.set_state(Gtk.EventSequenceState.CLAIMED)
+        self.view.grab_focus()
+
+    def _ds_move(self, g, dx, dy):
+        if self._press_row is None or self._press_started or not self._drag_content:
+            return
+        if not self.view.drag_check_threshold(0, 0, int(dx), int(dy)):
+            return
+        self._press_started = True
+        content = self._drag_content()
+        if content is None:
+            return
+        native = self.view.get_native()
+        drag = Gdk.Drag.begin(native.get_surface(), g.get_device(), content,
+                              Gdk.DragAction.COPY, 0, 0)
+        if drag is None:
+            self._ds_finish(None)
+            return
+        n = len(self.selected_rows())
+        icon = Gtk.DragIcon.get_for_drag(drag)
+        tag = Gtk.Label(label=f"{n} mục")
+        tag.add_css_class("drag-count")
+        icon.set_child(tag)
+        self._drag = drag
+        drag.connect("dnd-finished", self._ds_finish)
+        drag.connect("cancel", lambda d, _reason: (d.drop_done(False), self._ds_finish(d)))
+
+    def _ds_finish(self, _drag):
+        self._drag = None
+        if self._drag_done:
+            self._drag_done()
+
+    def _ds_release(self, _g, _dx, _dy):
+        row, self._press_row = self._press_row, None
+        if row is None or self._press_started:
+            return
+        if self._press_double:
+            self._activate_cb(row)
+        else:
+            self.select_row(row)
 
     def row_at_position(self, pos: int) -> Row | None:
         item = self.sort_model.get_item(pos)

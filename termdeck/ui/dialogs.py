@@ -149,23 +149,62 @@ def _alive(pid: int, create_time: float | None = None) -> bool:
         return False
 
 
-def terminate(window, procs: list, name: str, on_done: Callable[[], None] | None = None,
-              wait: float = 5.0) -> None:
-    """SIGTERM, wait 5 s, then dialog C (wait 10 s more / leave / SIGKILL).
-    procs: ProcInfo-like objects with pid and create_time."""
-    errors = []
+def _signal(procs: list, sig: int) -> tuple[list, list]:
+    """Send `sig` as the current user. Returns (procs needing admin, [(proc, error)])."""
+    need_admin, failed = [], []
     for p in procs:
         try:
-            os.kill(p.pid, signal.SIGTERM)
+            os.kill(p.pid, sig)
         except ProcessLookupError:
             pass
         except PermissionError:
-            errors.append(p.pid)
-    if errors:
-        window.toast(f"Không có quyền kết thúc PID {', '.join(map(str, errors))} (cần quyền admin).")
+            need_admin.append(p)
+        except OSError as e:
+            failed.append((p, e.strerror))
+    return need_admin, failed
+
+
+def admin_signal(window, procs: list, sig: int, on_result: Callable[[bool], None]) -> None:
+    """Send `sig` to other users' processes through pkexec (password popup, like sudo).
+
+    Runs `pkexec kill` in a thread so the window stays responsive while the
+    password dialog is open; on_result(ok) is called back on the main loop.
+    """
+    import subprocess
+    import threading
+    # a PID may have been reused since the list was sampled: only signal ones that still match
+    pids = [str(p.pid) for p in procs if _alive(p.pid, getattr(p, "create_time", None))]
+    if not pids:
+        on_result(True)
+        return
+
+    def work():
+        try:
+            r = subprocess.run(["pkexec", "/usr/bin/kill", f"-{signal.Signals(sig).name}", "--", *pids],
+                               capture_output=True, text=True, timeout=300)
+            rc, err = r.returncode, r.stderr.strip()
+        except (OSError, subprocess.TimeoutExpired) as e:
+            rc, err = 1, str(e)
+
+        def done():
+            if rc in (126, 127):
+                window.toast("Chưa nhập mật khẩu admin (đã huỷ).")
+            elif rc != 0:
+                window.toast(f"Không gửi được tín hiệu: {err.splitlines()[-1] if err else 'lỗi không rõ'}")
+            on_result(rc == 0)
+            return False
+        GLib.idle_add(done)
+    threading.Thread(target=work, daemon=True).start()
+
+
+def terminate(window, procs: list, name: str, on_done: Callable[[], None] | None = None,
+              wait: float = 5.0) -> None:
+    """SIGTERM, wait 5 s, then dialog C (wait 10 s more / leave / SIGKILL).
+    procs: ProcInfo-like objects with pid and create_time. Processes of other
+    users are signalled through pkexec, which asks for the admin password."""
 
     def check():
-        alive = [p for p in procs if _alive(p.pid, p.create_time) and p.pid not in errors]
+        alive = [p for p in procs if _alive(p.pid, p.create_time)]
         if not alive:
             window.toast(f"Đã kết thúc {name}")
             if on_done:
@@ -176,26 +215,46 @@ def terminate(window, procs: list, name: str, on_done: Callable[[], None] | None
             if r == "wait":
                 GLib.timeout_add(10000, check)
             elif r == "kill":
-                for p in alive:
-                    try:
-                        os.kill(p.pid, signal.SIGKILL)
-                    except OSError:
-                        pass
-                GLib.timeout_add(500, lambda: (window.toast(f"Đã buộc dừng {name}"),
-                                               on_done() if on_done else None, False)[2])
+                def after(ok=True):
+                    if ok:
+                        GLib.timeout_add(500, lambda: (window.toast(f"Đã buộc dừng {name}"),
+                                                       on_done() if on_done else None, False)[2])
+                need_admin, _failed = _signal(alive, signal.SIGKILL)
+                if need_admin:
+                    admin_signal(window, need_admin, signal.SIGKILL, after)
+                else:
+                    after()
         alert(window, f"{name} chưa thoát",
               f"Đã gửi yêu cầu kết thúc (SIGTERM) {int(wait)} giây trước nhưng tiến trình vẫn chạy. "
               "Buộc dừng (SIGKILL) sẽ dừng ngay, dữ liệu chưa lưu của nó sẽ mất.",
               [("cancel", "Để yên", ""), ("wait", "Chờ thêm 10 giây", ""),
                ("kill", "Buộc dừng", "destructive")], resp)
         return False
-    GLib.timeout_add(int(wait * 1000), check)
+
+    def start_wait(ok=True):
+        # after a cancelled password prompt, only wait if some signals did go out
+        if ok or len(need_admin) < len(procs):
+            GLib.timeout_add(int(wait * 1000), check)
+
+    need_admin, _failed = _signal(procs, signal.SIGTERM)
+    if need_admin:
+        admin_signal(window, need_admin, signal.SIGTERM, start_wait)
+    else:
+        start_wait()
 
 
-def send_signal(window, procs: list, sig: int, name: str) -> None:
-    for p in procs:
-        try:
-            os.kill(p.pid, sig)
-        except OSError as e:
-            window.toast(f"Không gửi được tín hiệu tới PID {p.pid}: {e.strerror}")
-            return
+def send_signal(window, procs: list, sig: int, name: str,
+                on_done: Callable[[], None] | None = None) -> None:
+    need_admin, failed = _signal(procs, sig)
+    if failed:
+        p, err = failed[0]
+        window.toast(f"Không gửi được tín hiệu tới PID {p.pid}: {err}")
+        return
+
+    def finish(ok=True):
+        if ok and on_done:
+            on_done()
+    if need_admin:
+        admin_signal(window, need_admin, sig, finish)
+    else:
+        finish()

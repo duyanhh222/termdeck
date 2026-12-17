@@ -218,7 +218,7 @@ class MainWindow(Adw.ApplicationWindow):
         if section == "appearance" and key in ("font", "font_size", "palette", "theme", "color_scheme"):
             for p in self.all_panes():
                 p.apply_settings()
-        elif section == "terminal" and key == "scrollback":
+        elif section == "terminal" and key in ("scrollback", "inline_ime"):
             for p in self.all_panes():
                 p.apply_settings()
         elif section == "monitor" and key == "interval":

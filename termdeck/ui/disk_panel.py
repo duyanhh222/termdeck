@@ -88,7 +88,8 @@ class DiskPanel(Gtk.Box):
             Column("Dung lượng", self._r_size, width=90, xalign=1, sort_key=lambda n: n.size,
                    id="size"),
             Column("%", self._r_pct, width=50, xalign=1, sort_key=lambda n: n.size),
-        ], tree=True, populate=self._populate)
+        ], tree=True, multi=True, populate=self._populate)
+        self.tree.view.set_enable_rubberband(True)
         self.tree.sort_by("size", True)
         self.tree.view.connect("activate", self._on_activate)
         self.tree.selection.connect("selection-changed", lambda *_: self._update_actions())
@@ -100,7 +101,8 @@ class DiskPanel(Gtk.Box):
                    expand=True, sort_key=lambda d: d[1]),
             Column("Dung lượng", lambda lb, r: lb.set_label(human_size(r.data[0])), width=90,
                    xalign=1, sort_key=lambda d: d[0], id="size"),
-        ])
+        ], multi=True)
+        self.largest.view.set_enable_rubberband(True)
         self.largest.sort_by("size", True)
         self.largest.selection.connect("selection-changed", lambda *_: self._update_actions())
         self.views.add_named(Gtk.Frame(child=self.largest), "largest")
@@ -343,26 +345,28 @@ class DiskPanel(Gtk.Box):
         lb.set_label(f"{self._frac(row.data) * 100:.0f}%")
 
     # ------------------------------------------------------------ actions
-    def _selected_path(self) -> tuple[str, Node | None] | None:
+    def _selected_paths(self) -> list[tuple[str, Node | None]]:
         page = self.views.get_visible_child_name()
         if page == "tree":
-            row = self.tree.selected()
-            if row is None or row.data.is_other:
-                return None
-            return row.data.path, row.data
+            return [(r.data.path, r.data) for r in self.tree.selected_rows() if not r.data.is_other]
         if page == "largest":
-            row = self.largest.selected()
-            if row:
-                node = self.result.root.find(row.data[1]) if self.result else None
-                return row.data[1], node
-        return None
+            root = self.result.root if self.result else None
+            return [(r.data[1], root.find(r.data[1]) if root else None)
+                    for r in self.largest.selected_rows()]
+        return []
+
+    def _selected_path(self) -> tuple[str, Node | None] | None:
+        """The selection when exactly one item is selected (for single-item actions)."""
+        sel = self._selected_paths()
+        return sel[0] if len(sel) == 1 else None
 
     def _update_actions(self):
-        sel = self._selected_path()
-        has = sel is not None
-        self.btn_files.set_sensitive(has)
-        self.btn_trash.set_sensitive(has)
-        self.btn_term.set_sensitive(has)
+        n = len(self._selected_paths())
+        self.btn_files.set_sensitive(n == 1)
+        self.btn_term.set_sensitive(n == 1)
+        self.btn_trash.set_sensitive(n > 0)
+        self.btn_trash.set_tooltip_text(f"Chuyển {n} mục vào thùng rác" if n > 1
+                                        else "Chuyển vào thùng rác")
 
     def _on_activate(self, _v, pos):
         row = self.tree.row_at_position(pos)
@@ -373,13 +377,16 @@ class DiskPanel(Gtk.Box):
         row = self.tree.row_at(x, y)
         if not row or row.data.is_other:
             return
-        self.tree.select_row(row)
+        if row not in self.tree.selected_rows():
+            self.tree.select_row(row)
+        sel = self._selected_paths()
+        one = len(sel) == 1
         popover_menu(self.tree.view, [
-            ("Mở terminal tại đây", self._open_terminal),
-            ("Mở trong Files", self._open_files),
-            ("Sao chép đường dẫn", lambda: self.get_clipboard().set(row.data.path)),
+            ("Mở terminal tại đây", self._open_terminal if one else None),
+            ("Mở trong Files", self._open_files if one else None),
+            ("Sao chép đường dẫn", lambda: self.get_clipboard().set("\n".join(p for p, _n in sel))),
             ("", None),
-            ("Vào thùng rác", self._trash),
+            (f"Chuyển {len(sel)} mục vào thùng rác" if not one else "Vào thùng rác", self._trash),
         ], x, y)
 
     def _open_terminal(self):
@@ -400,58 +407,99 @@ class DiskPanel(Gtk.Box):
             launcher.open_containing_folder(self.window, None, None, None)
 
     def _trash(self):
-        sel = self._selected_path()
+        sel = self._selected_paths()
         if not sel:
             return
-        path, node = sel
-        real = os.path.realpath(path)
+        # a selected folder already covers the selected items inside it
+        paths = {p for p, _n in sel}
+        sel = [(p, n) for p, n in sel
+               if not any(p != q and p.startswith(q.rstrip("/") + "/") for q in paths)]
         home = os.path.realpath(os.path.expanduser("~"))
-        try:
-            st = os.lstat(path)
-        except OSError:
-            self.window.toast("Mục này không còn tồn tại.")
+        items, refused = [], 0
+        for path, node in sel:
+            try:
+                st = os.lstat(path)
+            except OSError:
+                refused += 1
+                continue
+            real = os.path.realpath(path)
+            if real in BLOCKED or real == home or st.st_uid != os.getuid():
+                refused += 1
+                continue
+            items.append((path, node, node.size if node else st.st_blocks * 512))
+        if not items:
+            self.window.toast("Mục này không còn tồn tại." if len(sel) == 1 and not os.path.lexists(sel[0][0])
+                              else "Không được xoá mục này từ app (thư mục hệ thống hoặc không thuộc quyền của bạn).")
             return
-        if real in BLOCKED or real == home or st.st_uid != os.getuid():
-            self.window.toast("Không được xoá mục này từ app (thư mục hệ thống hoặc không thuộc quyền của bạn).")
-            return
-        size = node.size if node else st.st_blocks * 512
-        name = os.path.basename(path)
+        total = sum(size for _p, _n, size in items)
 
         def do_trash():
-            try:
-                Gio.File.new_for_path(path).trash(None)
-                self._removed(node, size, name, "Đã chuyển vào thùng rác")
-            except GLib.Error as e:
-                if e.matches(Gio.io_error_quark(), Gio.IOErrorEnum.NOT_SUPPORTED):
-                    dialogs.confirm(self.window, f"Xoá hẳn {name}?",
-                                    "Phân vùng này không có thùng rác. Mục này sẽ bị xoá hẳn, không khôi phục được.",
-                                    "Xoá hẳn", lambda: self._delete_forever(path, node, size, name))
-                else:
-                    self.window.toast(f"Không chuyển vào thùng rác được: {e.message}")
-        dialogs.confirm(self.window, f"Chuyển \"{name}\" vào thùng rác?",
-                        f"{human_size(size)} sẽ được chuyển vào thùng rác (khôi phục được).",
+            done, no_trash, failed = [], [], []
+            for it in items:
+                try:
+                    Gio.File.new_for_path(it[0]).trash(None)
+                    done.append(it)
+                except GLib.Error as e:
+                    if e.matches(Gio.io_error_quark(), Gio.IOErrorEnum.NOT_SUPPORTED):
+                        no_trash.append(it)
+                    else:
+                        failed.append((it, e.message))
+            if done:
+                self._removed(done, "Đã chuyển vào thùng rác")
+            if failed:
+                self.window.toast(f"Không chuyển vào thùng rác được: {failed[0][1]}" if len(failed) == 1
+                                  else f"{len(failed)} mục không chuyển vào thùng rác được")
+            if no_trash:
+                what = self._describe(no_trash)
+                dialogs.confirm(self.window, f"Xoá hẳn {what}?",
+                                "Phân vùng này không có thùng rác. Sẽ bị xoá hẳn, không khôi phục được.",
+                                "Xoá hẳn", lambda: self._delete_forever(no_trash))
+
+        body = f"{human_size(total)} sẽ được chuyển vào thùng rác (khôi phục được)."
+        if len(items) > 1:
+            names = "\n".join(os.path.basename(p) for p, _n, _s in items[:8])
+            more = f"\n… và {len(items) - 8} mục khác" if len(items) > 8 else ""
+            body = f"{names}{more}\n\n{body}"
+        if refused:
+            body += f"\n{refused} mục được bỏ qua vì là thư mục hệ thống hoặc không thuộc quyền của bạn."
+        dialogs.confirm(self.window, f"Chuyển {self._describe(items)} vào thùng rác?", body,
                         "Vào thùng rác", do_trash)
 
-    def _delete_forever(self, path, node, size, name):
-        import shutil
-        try:
-            if os.path.isdir(path) and not os.path.islink(path):
-                shutil.rmtree(path)
-            else:
-                os.unlink(path)
-            self._removed(node, size, name, "Đã xoá")
-        except OSError as e:
-            self.window.toast(f"Không xoá được: {e.strerror}")
+    @staticmethod
+    def _describe(items) -> str:
+        return f"\"{os.path.basename(items[0][0])}\"" if len(items) == 1 else f"{len(items)} mục"
 
-    def _removed(self, node, size, name, verb):
-        if node is not None and node.parent is not None:
-            node.parent.remove_child(node)
+    def _delete_forever(self, items):
+        import shutil
+        done, err = [], None
+        for it in items:
+            path = it[0]
+            try:
+                if os.path.isdir(path) and not os.path.islink(path):
+                    shutil.rmtree(path)
+                else:
+                    os.unlink(path)
+                done.append(it)
+            except OSError as e:
+                err = e.strerror
+        if done:
+            self._removed(done, "Đã xoá")
+        if err:
+            self.window.toast(f"Không xoá được: {err}")
+
+    def _removed(self, items, verb):
+        gone = []
+        for path, node, _size in items:
+            gone.append(path)
+            if node is not None and node.parent is not None:
+                node.parent.remove_child(node)
         if self.result:
             self.result.largest[:] = [x for x in self.result.largest
-                                      if not (node and (x[1] == node.path or x[1].startswith(node.path + "/")))]
+                                      if not any(x[1] == g or x[1].startswith(g + "/") for g in gone)]
             self._fill_largest()
         self._sync_view()
-        self.window.toast(f"{verb} {name} ({human_size(size)})")
+        total = sum(size for _p, _n, size in items)
+        self.window.toast(f"{verb} {self._describe(items)} ({human_size(total)})")
         self.window.app.sampler.refresh_now()
         self.refresh_partitions()
 

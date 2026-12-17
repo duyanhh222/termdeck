@@ -30,6 +30,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "notify_long_commands": True,
         "long_command_seconds": 30,
         "shell_hook": True,
+        "inline_ime": True,             # type IME preedit straight into the terminal
     },
     "monitor": {
         "interval": 2,

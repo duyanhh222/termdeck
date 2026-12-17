@@ -95,3 +95,12 @@ button.crumb.current { font-weight: bold; }
 .tab-list row.tab-row:hover .tab-close,
 .tab-list row.tab-row:selected .tab-close { opacity: 0.7; }
 .tab-activity { min-width: 7px; min-height: 7px; border-radius: 4px; background: @accent_bg_color; }
+
+/* label that follows the pointer while dragging files out of the Files panel */
+.drag-count {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+  font-weight: 700;
+}

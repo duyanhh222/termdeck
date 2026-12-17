@@ -558,12 +558,16 @@ class FilesPanel(Gtk.Box):
         return [r.data for r in self.table.selected_rows()]
 
     def _update_buttons(self):
-        self.down_btn.set_sensitive(bool(self._selected()))
+        n = len(self._selected())
+        self.down_btn.set_sensitive(n > 0)
+        self.down_btn.get_child().set_label(f"Tải về ({n})" if n > 1 else "Tải về")
 
     def _on_activate(self, _v, pos):
         row = self.table.row_at_position(pos)
-        if not row:
-            return
+        if row:
+            self._activate_row(row)
+
+    def _activate_row(self, row):
         e = row.data
         if e.is_dir:
             self._list(e.path)
@@ -804,9 +808,8 @@ class FilesPanel(Gtk.Box):
         target.connect("drop", self._drop)
         self.table.view.add_controller(target)
 
-        src = Gtk.DragSource(actions=Gdk.DragAction.COPY)
-        src.connect("prepare", self._drag_prepare)
-        self.table.view.add_controller(src)
+        self.table.enable_drag_select(self._activate_row, self._drag_content,
+                                      lambda: setattr(self, "_dragging_out", False))
 
     def _drop_dir_at(self, x, y) -> str | None:
         row = self.table.row_at(x, y)
@@ -835,14 +838,10 @@ class FilesPanel(Gtk.Box):
             return True
         return False
 
-    def _drag_prepare(self, src, x, y):
-        row = self.table.row_at(x, y)
-        if row is None:
-            return None
-        if row.data not in self._selected():
-            self.table.selection.unselect_all()
-            self.table.select_row(row)
+    def _drag_content(self):
         sel = self._selected()
+        if not sel:
+            return None
         if any(e.is_dir for e in sel) or sum(e.size for e in sel) > DRAG_LIMIT:
             self.window.toast("Kéo ra ngoài dùng cho file dưới 20 MB. Với thư mục hoặc file lớn, "
                               "dùng Tải về / Tải về tới….")
@@ -863,7 +862,6 @@ class FilesPanel(Gtk.Box):
             self.window.toast(f"Không tải được để kéo ra: {ex}")
             return None
         self._dragging_out = True
-        src.connect("drag-end", lambda *_: setattr(self, "_dragging_out", False))
         flist = Gdk.FileList.new_from_list(files)
         return Gdk.ContentProvider.new_for_value(GObject.Value(Gdk.FileList, flist))
 

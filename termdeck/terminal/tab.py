@@ -17,6 +17,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango, Vte  # noqa: E402
 
 from termdeck.terminal import links, shell_hook  # noqa: E402
+from termdeck.terminal.ime import InlineIme  # noqa: E402
 from termdeck.terminal.links import PATH_RE  # noqa: E402
 from termdeck.terminal.ssh_watcher import SshTarget  # noqa: E402
 
@@ -153,6 +154,8 @@ class TerminalPane(Gtk.Box):
         keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         keys.connect("key-pressed", self._on_key)
         self.term.add_controller(keys)
+        self.ime = InlineIme(self.term, keys)
+        self.ime.set_enabled(bool(self.config.get("terminal", "inline_ime")))
 
         self._setup_drop()
         self.spawn(cwd, autorun, extra_env)
@@ -166,6 +169,8 @@ class TerminalPane(Gtk.Box):
         desc.set_size(size * Pango.SCALE)
         self.term.set_font(desc)
         self.term.set_scrollback_lines(int(cfg.get("terminal", "scrollback")))
+        if hasattr(self, "ime"):        # first call happens before the key controller exists
+            self.ime.set_enabled(bool(cfg.get("terminal", "inline_ime")))
         name = cfg.get("appearance", "palette")
         if name == "auto" or name not in PALETTES:
             from termdeck.ui.themes import terminal_colors
