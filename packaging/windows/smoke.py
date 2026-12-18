@@ -150,6 +150,10 @@ def main() -> int:
         finally:
             proc.kill()
 
+    names = ("conpty", "openconsole", "winpty")
+    print("pty files in the build:", sorted(
+        str(f.relative_to(Path(exe).parent)) for f in Path(exe).parent.rglob("*")
+        if f.is_file() and any(n in f.name.lower() for n in names)), flush=True)
     try:
         run([exe], "built exe")
     except AssertionError:
