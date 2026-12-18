@@ -25,7 +25,8 @@ from pathlib import Path
 from termdeck import paths
 from termdeck.cleaner.rules import COMMAND, DELETE, HELPER, TRASH, Item, Rule
 
-UID = os.getuid()
+WINDOWS = os.name == "nt"
+UID = os.getuid() if hasattr(os, "getuid") else -1
 HARD_BLOCK = {"/", "/home", "/root", "/etc", "/usr", "/var", "/boot", "/bin", "/sbin", "/lib",
               "/lib64", "/opt", "/srv", "/tmp", "/var/tmp", "/proc", "/sys", "/dev", "/run",
               "/snap", "/media", "/mnt"}
@@ -45,10 +46,37 @@ class GroupResult:
     skipped: list[str] = field(default_factory=list)
 
 
+def _norm(path: str) -> str:
+    return os.path.normcase(path).rstrip(os.sep) or os.sep
+
+
 def _inside(path: str, root: str, allow_equal: bool) -> bool:
+    path, root = _norm(path), _norm(root)
     if path == root:
         return allow_equal
-    return path.startswith(root.rstrip("/") + "/")
+    return path.startswith(root.rstrip(os.sep) + os.sep)
+
+
+def windows_blocked() -> set[str]:
+    """Folders the cleaner never removes on Windows, whatever a rule says."""
+    env = os.environ
+    home = str(Path.home())
+    out = {home, os.path.dirname(home)}
+    for var in ("SystemRoot", "ProgramFiles", "ProgramFiles(x86)", "ProgramData", "APPDATA",
+                "LOCALAPPDATA", "PUBLIC", "OneDrive"):
+        if env.get(var):
+            out.add(env[var])
+    for sub in ("Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos", "AppData",
+                ".ssh"):
+        out.add(os.path.join(home, sub))
+    return {_norm(os.path.realpath(p)) for p in out}
+
+
+def is_blocked(real: str, home: str) -> bool:
+    if WINDOWS:
+        drive, rest = os.path.splitdrive(real)
+        return rest.strip("\\/") == "" or _norm(real) in windows_blocked()
+    return real in HARD_BLOCK or real == home or real.rstrip("/") == ""
 
 
 def check_path(path: str, rule: Rule, contents_only: bool = False) -> str:
@@ -59,28 +87,48 @@ def check_path(path: str, rule: Rule, contents_only: bool = False) -> str:
         raise Refused("không còn tồn tại")
     real = os.path.realpath(path)
     home = os.path.realpath(str(Path.home()))
-    if real in HARD_BLOCK or real == home or real.rstrip("/") == "":
+    if is_blocked(real, home):
         raise Refused(f"đường dẫn bị chặn cứng: {real}")
     roots = [os.path.realpath(str(r)) for r in rule.roots()]
     if not any(_inside(real, r, contents_only) for r in roots):
         raise Refused(f"nằm ngoài vùng cho phép của quy tắc: {real}")
     st = os.lstat(path)
-    if st.st_uid != UID:
+    if not WINDOWS and st.st_uid != UID:
         raise Refused("không thuộc quyền của bạn")
     return real
 
 
+def _writable(func, path, _exc) -> None:
+    """rmtree hook: Windows refuses to delete read-only files (git objects, caches)."""
+    import stat as _stat
+    os.chmod(path, _stat.S_IWRITE)
+    func(path)
+
+
 def _remove(path: str) -> None:
     if os.path.isdir(path) and not os.path.islink(path):
-        shutil.rmtree(path)
+        if WINDOWS:
+            shutil.rmtree(path, onerror=_writable)
+        else:
+            shutil.rmtree(path)
     else:
-        os.unlink(path)
+        try:
+            os.unlink(path)
+        except PermissionError:
+            if not WINDOWS:
+                raise
+            _writable(os.unlink, path, None)
 
 
 def _trash(path: str) -> None:
-    import gi
-    gi.require_version("Gio", "2.0")
-    from gi.repository import Gio
+    try:
+        import gi
+        gi.require_version("Gio", "2.0")
+        from gi.repository import Gio
+    except (ImportError, ValueError):
+        from send2trash import send2trash      # Windows recycle bin; also the web edition
+        send2trash(path)
+        return
     Gio.File.new_for_path(path).trash(None)
 
 
@@ -218,6 +266,10 @@ class CleanerEngine:
                 self._log(rule.method, rule.id, t, size, "ok")
             except Exception as e:
                 msg = getattr(e, "strerror", None) or getattr(e, "message", None) or str(e)
+                if WINDOWS and isinstance(e, PermissionError):
+                    res.skipped.append(f"{t}: đang được chương trình khác dùng")
+                    self._log(rule.method, rule.id, t, 0, "in use")
+                    continue
                 res.errors.append(f"{t}: {msg}")
                 self._log(rule.method, rule.id, t, 0, f"error: {msg}")
 

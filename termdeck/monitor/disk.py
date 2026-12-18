@@ -59,7 +59,8 @@ class Partition:
 def partitions() -> list[Partition]:
     out, seen = [], set()
     for p in psutil.disk_partitions(all=False):
-        if p.fstype in SKIP_FS or p.device in seen or p.mountpoint.startswith("/snap"):
+        if (p.fstype in SKIP_FS or p.device in seen or p.mountpoint.startswith("/snap")
+                or not p.fstype or "cdrom" in p.opts):
             continue
         try:
             u = psutil.disk_usage(p.mountpoint)
@@ -68,6 +69,31 @@ def partitions() -> list[Partition]:
         seen.add(p.device)
         out.append(Partition(p.mountpoint, p.device, p.fstype, u.used, u.total))
     return out
+
+
+SEP = os.sep
+WINDOWS = os.name == "nt"
+
+
+def join(base: str, name: str) -> str:
+    return base.rstrip(SEP) + SEP + name
+
+
+def disk_size(st) -> int:
+    """Real on-disk size; Windows has no st_blocks, so the file length stands in."""
+    blocks = getattr(st, "st_blocks", None)
+    return st.st_size if blocks is None else blocks * 512
+
+
+def is_reparse(entry) -> bool:
+    """Junctions and symlinked folders (Windows): never descend into them."""
+    try:
+        if entry.is_symlink():
+            return True
+        j = getattr(entry, "is_junction", None)
+        return bool(j and j())
+    except OSError:
+        return True
 
 
 FILES_PER_DIR = 20
@@ -107,7 +133,7 @@ class Node:
     def path(self) -> str:
         if self._path is not None:
             return self._path
-        return self.parent.path.rstrip("/") + "/" + self.name
+        return join(self.parent.path, self.name)
 
     def add_file(self, name: str, size: int, mtime: float) -> None:
         item = (size, name, mtime)
@@ -128,11 +154,11 @@ class Node:
     def entries(self) -> list["Node"]:
         """Sub-directories, kept files, and the aggregated rest, for display."""
         out = list(self.children or [])
-        base = self.path.rstrip("/")
+        base = self.path.rstrip(SEP)
         for size, name, mtime in list(self.top_files or []):
-            out.append(Node(name, f"{base}/{name}", False, size, mtime, parent=self))
+            out.append(Node(name, base + SEP + name, False, size, mtime, parent=self))
         if self.other_count:
-            o = Node(f"({self.other_count:,} file nhỏ)".replace(",", "."), base + "/" + OTHER,
+            o = Node(f"({self.other_count:,} file nhỏ)".replace(",", "."), base + SEP + OTHER,
                      False, self.other_size, 0.0, parent=self)
             o.is_other = True
             out.append(o)
@@ -144,15 +170,15 @@ class Node:
     def find(self, path: str) -> "Node | None":
         if path == self.path:
             return self
-        if not self.is_dir or not path.startswith(self.path.rstrip("/") + "/"):
+        if not self.is_dir or not path.startswith(self.path.rstrip(SEP) + SEP):
             return None
-        rest = path[len(self.path.rstrip("/")) + 1:]
-        if "/" not in rest:
+        rest = path[len(self.path.rstrip(SEP)) + 1:]
+        if SEP not in rest:
             for e in self.entries():
                 if e.name == rest:
                     return e
             return None
-        head = rest.split("/", 1)[0]
+        head = rest.split(SEP, 1)[0]
         for c in self.children or []:
             if c.name == head:
                 return c.find(path)
@@ -236,13 +262,13 @@ class DiskScanner:
         try:
             st = os.lstat(self.root_path)
         except OSError:
-            self.root = Node(os.path.basename(self.root_path) or "/", self.root_path, True,
+            self.root = Node(os.path.basename(self.root_path) or self.root_path, self.root_path, True,
                              unreadable=True, children=[])
             res = self.result(True)
             if self.on_done:
                 self.on_done(res)
             return res
-        self.root = Node(os.path.basename(self.root_path) or "/", self.root_path, True,
+        self.root = Node(os.path.basename(self.root_path) or self.root_path, self.root_path, True,
                          mtime=st.st_mtime, children=[])
         self._dev = st.st_dev
         self._last = time.time()
@@ -276,9 +302,12 @@ class DiskScanner:
                     st = entry.stat(follow_symlinks=False)
                 except OSError:
                     continue
-                size = st.st_blocks * 512
+                size = disk_size(st)
                 if stat.S_ISDIR(st.st_mode):
-                    if st.st_dev != self._dev:
+                    if WINDOWS:
+                        if is_reparse(entry):
+                            continue
+                    elif st.st_dev != self._dev:
                         continue
                     child = Node(entry.name, None, True, size, st.st_mtime, [], parent=cur)
                     cur.children.append(child)

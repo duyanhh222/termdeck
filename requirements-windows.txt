@@ -1,0 +1,8 @@
+# TermDeck for Windows (web edition). The Ubuntu app uses apt packages instead.
+aiohttp>=3.9
+psutil>=5.9
+paramiko>=3.4
+send2trash>=1.8
+keyring>=24
+pywebview>=5.1
+pywinpty>=2.0.13

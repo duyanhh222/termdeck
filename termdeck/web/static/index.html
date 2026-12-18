@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*">
+<title>TermDeck</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <section class="side-sec" id="tabs-sec">
+      <header><span>Tab</span>
+        <button class="icon-btn" id="new-tab" title="Tab mới (Ctrl+Shift+T)" aria-label="Tab mới"></button>
+        <button class="icon-btn" id="new-tab-menu" title="Chọn shell" aria-label="Chọn shell"></button>
+      </header>
+      <ul id="tab-list" class="side-list"></ul>
+    </section>
+    <section class="side-sec grow" id="hosts-sec">
+      <header><span>Máy chủ SSH</span>
+        <button class="icon-btn" id="host-add" title="Thêm máy chủ" aria-label="Thêm máy chủ"></button>
+      </header>
+      <input id="host-search" class="input small" type="search" placeholder="Tìm máy chủ…" aria-label="Tìm máy chủ">
+      <div id="host-list" class="side-list"></div>
+    </section>
+    <footer class="side-foot">
+      <button class="btn flat" id="open-settings"></button>
+      <button class="icon-btn" id="toggle-panel" title="Ẩn/hiện bảng bên phải (Ctrl+Shift+B)" aria-label="Ẩn/hiện bảng bên phải"></button>
+    </footer>
+  </aside>
+  <main id="center">
+    <div id="terms"></div>
+    <div id="no-tabs" class="empty" hidden>
+      <div class="empty-title">Chưa có tab nào</div>
+      <div class="empty-text">Mở một terminal hoặc bấm vào máy chủ ở bên trái.</div>
+      <button class="btn primary" id="empty-new">Mở terminal</button>
+    </div>
+  </main>
+  <div id="gutter" title="Kéo để đổi độ rộng"></div>
+  <section id="panel">
+    <nav id="panel-nav" role="tablist">
+      <button role="tab" data-panel="monitor">Tiến trình</button>
+      <button role="tab" data-panel="disk">Ổ đĩa</button>
+      <button role="tab" data-panel="cleaner">Dọn dẹp</button>
+      <button role="tab" data-panel="files">File SSH</button>
+    </nav>
+    <div class="panel-body" id="p-monitor"></div>
+    <div class="panel-body" id="p-disk" hidden></div>
+    <div class="panel-body" id="p-cleaner" hidden></div>
+    <div class="panel-body" id="p-files" hidden></div>
+  </section>
+  <footer id="status"></footer>
+</div>
+<div id="menu-root"></div>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/addon-fit.js"></script>
+<script src="/static/vendor/addon-web-links.js"></script>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

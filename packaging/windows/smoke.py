@@ -1,0 +1,143 @@
+"""Smoke test of the built TermDeck.exe (run by CI on Windows).
+
+    python packaging/windows/smoke.py <path to TermDeck.exe> [--window] [--shot FILE]
+
+Without --window: starts the exe as a server only and drives it like the UI
+would (HTTP + WebSocket): app info, a real terminal that runs a command, the
+disk list. With --window: starts it normally and checks that the WebView2
+window process appears and nothing crashed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import aiohttp
+import psutil
+
+TOKEN = "smoke-token"
+
+
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+async def drive(port: int) -> None:
+    base = f"http://127.0.0.1:{port}"
+    origin = {"Origin": base}
+    async with aiohttp.ClientSession(cookie_jar=aiohttp.CookieJar(unsafe=True)) as s:
+        async with s.get(f"{base}/?t={TOKEN}") as r:
+            assert r.status == 200, r.status
+            assert "TermDeck" in await r.text()
+        async with s.get(f"{base}/static/js/main.js") as r:
+            assert r.status == 200, "static files are missing from the build"
+        async with s.ws_connect(f"{base}/ws", headers=origin) as ws:
+            n = 0
+
+            async def rpc(method, **params):
+                nonlocal n
+                n += 1
+                await ws.send_str(json.dumps({"id": n, "method": method, "params": params}))
+                while True:
+                    msg = json.loads((await ws.receive(timeout=60)).data)
+                    if msg.get("id") == n:
+                        assert "error" not in msg, msg
+                        return msg["result"]
+
+            info = await rpc("app.info")
+            print("platform:", info["platform"], "| shells:", [x["id"] for x in info["shells"]],
+                  "| ssh:", info["ssh"], "| keyring:", info["keyring"])
+            assert info["platform"] == "windows" and info["shells"]
+            parts = await rpc("disk.partitions")
+            print("drives:", [p["mount"] for p in parts])
+            assert parts
+            for shell in ("powershell", "cmd"):
+                term = await rpc("term.create", shell=shell, cols=120, rows=30)
+                async with s.ws_connect(f"{base}/pty/{term['id']}", headers=origin) as pty:
+                    await asyncio.sleep(2.0)
+                    await pty.send_str("echo smoke-%s-ok\r" % shell)
+                    out, deadline = b"", time.time() + 40
+                    want = f"smoke-{shell}-ok".encode()
+                    while time.time() < deadline and out.count(want) < 2:
+                        try:
+                            m = await pty.receive(timeout=5)
+                        except asyncio.TimeoutError:
+                            continue
+                        if m.type == aiohttp.WSMsgType.BINARY:
+                            out += m.data
+                    assert out.count(want) >= 2, f"{shell}: no echo. Got: {out[-600:]!r}"
+                    print(f"terminal ({shell}): ok")
+                await rpc("term.close", id=term["id"])
+            groups = await rpc("clean.scan")
+            print("cleaner groups:", [(g["name"], g["size"]) for g in groups])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("exe")
+    ap.add_argument("--window", action="store_true")
+    ap.add_argument("--shot", default="")
+    a = ap.parse_args()
+    exe = str(Path(a.exe).resolve())
+    if a.window:
+        proc = subprocess.Popen([exe])
+        ok = False
+        try:
+            deadline = time.time() + 60
+            while time.time() < deadline and proc.poll() is None:
+                kids = [c.name().lower() for c in psutil.Process(proc.pid).children(recursive=True)]
+                if "msedgewebview2.exe" in kids:
+                    ok = True
+                    break
+                time.sleep(1)
+            time.sleep(8)                                     # let the page load
+            if a.shot:
+                try:
+                    from PIL import ImageGrab
+                    ImageGrab.grab().save(a.shot)
+                except Exception as e:                        # noqa: BLE001
+                    print("no screenshot:", e)
+            alive = proc.poll() is None
+            log = Path(os.environ["LOCALAPPDATA"]) / "TermDeck" / "state" / "termdeck.log"
+            text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
+            print("window process started:", ok, "| still running:", alive)
+            print("log:", text[-2000:] or "(empty)")
+            assert ok and alive and "Traceback" not in text
+        finally:
+            for c in psutil.Process(proc.pid).children(recursive=True) if proc.poll() is None else []:
+                try:
+                    c.kill()
+                except psutil.Error:
+                    pass
+            proc.kill()
+        return 0
+    port = free_port()
+    proc = subprocess.Popen([exe, "--no-window", "--port", str(port), "--token", TOKEN])
+    try:
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            try:
+                socket.create_connection(("127.0.0.1", port), 0.5).close()
+                break
+            except OSError:
+                assert proc.poll() is None, "TermDeck.exe exited at start"
+                time.sleep(0.3)
+        asyncio.run(drive(port))
+    finally:
+        proc.kill()
+    print("smoke test passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

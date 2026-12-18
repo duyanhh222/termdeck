@@ -92,8 +92,10 @@ class Cancelled(Exception):
 
 class TransferQueue:
     def __init__(self, bus=None, parallel: int = 2, resolver: Callable | None = None,
-                 resume_path=None):
+                 resume_path=None, session_factory=None):
         self.bus = bus
+        # (ssh_args, host_key) -> opened SftpSession; the web edition plugs paramiko in here
+        self.session_factory = session_factory
         self.parallel = parallel
         self.resolver = resolver           # (job, local_info, remote_info) -> decision, apply_all
         self.jobs: list[Job] = []          # top-level jobs, in order
@@ -229,6 +231,8 @@ class TransferQueue:
                 s = pool.pop()
                 if s.alive:
                     return s
+        if self.session_factory is not None:
+            return self.session_factory(job.ssh_args, job.host_key)
         return SftpSession(job.ssh_args).open()
 
     def _release(self, job: Job, s: SftpSession) -> None:

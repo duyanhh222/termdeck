@@ -31,7 +31,14 @@ HELPER = "helper"        # pkexec termdeck-helper <fixed subcommand>
 COMMAND = "command"      # a fixed command run as the user (docker prune...)
 
 HOME = Path.home()
-UID = os.getuid()
+WINDOWS = os.name == "nt"
+UID = os.getuid() if hasattr(os, "getuid") else -1
+
+
+def st_size_on_disk(st) -> int:
+    """Windows has no st_blocks; the file length stands in for the on-disk size."""
+    blocks = getattr(st, "st_blocks", None)
+    return st.st_size if blocks is None else blocks * 512
 
 
 @dataclass
@@ -57,7 +64,7 @@ def du(path: str | Path, follow: bool = False) -> int:
     except OSError:
         return 0
     if not os.path.isdir(path) or os.path.islink(path):
-        return st.st_blocks * 512
+        return st_size_on_disk(st)
     dev = st.st_dev
     stack = [str(path)]
     while stack:
@@ -69,8 +76,8 @@ def du(path: str | Path, follow: bool = False) -> int:
                         s = e.stat(follow_symlinks=False)
                     except OSError:
                         continue
-                    total += s.st_blocks * 512
-                    if e.is_dir(follow_symlinks=False) and s.st_dev == dev:
+                    total += st_size_on_disk(s)
+                    if e.is_dir(follow_symlinks=False) and (WINDOWS or s.st_dev == dev):
                         stack.append(e.path)
         except OSError:
             continue
@@ -182,7 +189,7 @@ class TrashRule(Rule):
             for sub in ("files", "info", "expunged"):
                 p = d / sub
                 if p.is_dir() and not p.is_symlink():
-                    size = du(p) - (os.lstat(p).st_blocks * 512)
+                    size = du(p) - st_size_on_disk(os.lstat(p))
                     if size > 0 or any(p.iterdir()):
                         items.append(self.item(str(p), max(size, 0), path=str(p),
                                                contents_only=True))
@@ -648,5 +655,8 @@ ALL_RULES = [TrashRule, ThumbnailRule, AptCacheRule, AptAutoremoveRule, JournalR
              DevCacheRule, DockerRule, NodeModulesRule, UnityBuildRule]
 
 
-def make_rules(settings: dict | None = None, home: Path = HOME) -> list[Rule]:
+def make_rules(settings: dict | None = None, home: Path = HOME, platform: str | None = None) -> list[Rule]:
+    if (platform or os.name) == "nt":
+        from termdeck.cleaner.rules_win import WIN_RULES
+        return [cls(settings, home) for cls in WIN_RULES]
     return [cls(settings, home) for cls in ALL_RULES]

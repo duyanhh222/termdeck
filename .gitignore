@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 /dist/
 .pytest_cache/
+/.venv-web/
+/build/
