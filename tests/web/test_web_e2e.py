@@ -48,7 +48,8 @@ def test_terminal_runs_commands(page):
 def test_terminal_unicode_roundtrip(page):
     type_line(page, "echo 'tiếng việt có dấu'")
     text = wait_text(page, "tiếng việt có dấu")
-    assert text.count("tiếng việt có dấu") >= 2          # the typed line and its output
+    # the typed line and its output; a long prompt may wrap the typed line
+    assert text.replace("\n", "").count("tiếng việt có dấu") >= 2
 
 
 def test_new_tab_close_tab_and_resize(page):
