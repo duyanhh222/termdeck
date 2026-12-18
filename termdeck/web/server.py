@@ -119,7 +119,7 @@ class Term:
 
     def to_json(self) -> dict:
         return {"id": self.id, "title": self.title, "kind": self.kind, "host_id": self.host_id,
-                "alive": self.exit_code is None,
+                "alive": self.exit_code is None, "exit": self.exit_code,
                 "target": self.target.to_json() if self.target else None}
 
 

@@ -92,8 +92,21 @@ class WinPty:
     def __init__(self, argv: list[str], cwd: str, env: dict[str, str], cols: int, rows: int):
         from winpty import PtyProcess
 
-        self.proc = PtyProcess.spawn(argv, cwd=cwd if os.path.isdir(cwd) else None, env=env,
-                                     dimensions=(rows, cols))
+        # A PyInstaller build points the DLL search path at its own folder and
+        # child processes inherit that: shells then load our bundled DLLs and
+        # die at start. Spawn with the default search path, then put ours back.
+        bundle = getattr(sys, "_MEIPASS", None)
+        k32 = None
+        if bundle:
+            import ctypes
+            k32 = ctypes.windll.kernel32
+            k32.SetDllDirectoryW(None)
+        try:
+            self.proc = PtyProcess.spawn(argv, cwd=cwd if os.path.isdir(cwd) else None, env=env,
+                                         dimensions=(rows, cols))
+        finally:
+            if k32 is not None:
+                k32.SetDllDirectoryW(bundle)
         self.pid = self.proc.pid
         self.exit_code: int | None = None
 
