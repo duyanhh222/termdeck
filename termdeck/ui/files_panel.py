@@ -280,6 +280,11 @@ class FilesPanel(Gtk.Box):
             conn = Conn(key, target.label, target.ssh_args(), target.socket, info)
             self.conns[key] = conn
         conn.info["tab"] = self.window.tab_title_of(pane)
+        if conn is self.conn and conn.session is not None and conn.session.alive and conn.cwd:
+            # called again for the pane already on screen (the SSH watcher runs
+            # every few seconds): nothing to reload, or the selection is lost
+            self._update_card()
+            return
         self._show_conn(conn)
 
     def open_manual(self, label_text: str, ssh_args: list[str], socket: str, info: dict) -> None:
@@ -407,12 +412,15 @@ class FilesPanel(Gtk.Box):
                 self._show_error(f"{path}: {getattr(error, 'strerror', None) or error}")
             return False
         self.error_box.set_visible(False)
+        same_folder = conn.cwd == path and getattr(self, "_listed_conn", None) is conn
+        self._listed_conn = conn
         conn.cwd = path
         self.path_entry.set_text(path)
         self._set_crumbs(path)
         if not self.show_hidden:
             entries = [e for e in entries if not e.name.startswith(".")]
-        self.table.store.remove_all()
+        if not same_folder:             # a refresh of the same folder keeps rows, so the selection survives
+            self.table.store.remove_all()
         sync_store(self.table.store, [(e.name, e) for e in entries])
         self.table.resort()
         self.empty_hint.set_visible(not entries)
