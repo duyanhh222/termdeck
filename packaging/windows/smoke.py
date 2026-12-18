@@ -61,23 +61,35 @@ async def drive(port: int) -> None:
             parts = await rpc("disk.partitions")
             print("drives:", [p["mount"] for p in parts])
             assert parts
+            failed = []
             for shell in ("powershell", "cmd"):
                 term = await rpc("term.create", shell=shell, cols=120, rows=30)
                 async with s.ws_connect(f"{base}/pty/{term['id']}", headers=origin) as pty:
-                    await asyncio.sleep(2.0)
-                    await pty.send_str("echo smoke-%s-ok\r" % shell)
-                    out, deadline = b"", time.time() + 40
+                    out, sent, start = b"", False, time.time()
                     want = f"smoke-{shell}-ok".encode()
-                    while time.time() < deadline and out.count(want) < 2:
+                    while time.time() < start + 40 and out.count(want) < 2:
+                        if not sent and time.time() > start + 3:
+                            await pty.send_str("echo smoke-%s-ok\r" % shell)
+                            sent = True
                         try:
-                            m = await pty.receive(timeout=5)
+                            m = await pty.receive(timeout=1)
                         except asyncio.TimeoutError:
                             continue
-                        if m.type == aiohttp.WSMsgType.BINARY:
-                            out += m.data
-                    assert out.count(want) >= 2, f"{shell}: no echo. Got: {out[-600:]!r}"
-                    print(f"terminal ({shell}): ok")
+                        if m.type != aiohttp.WSMsgType.BINARY:
+                            continue
+                        out += m.data
+                        # answer the questions a real terminal (xterm.js) answers
+                        if b"\x1b[c" in m.data or b"\x1b[0c" in m.data:
+                            await pty.send_str("\x1b[?1;2c")
+                        if b"\x1b[6n" in m.data:
+                            await pty.send_str("\x1b[1;1R")
+                    ok = out.count(want) >= 2
+                    print(f"terminal ({shell}):", "ok" if ok else f"NO ECHO, got {out[-600:]!r}")
+                    if not ok:
+                        failed.append(shell)
+                        print("  terms:", await rpc("term.list"))
                 await rpc("term.close", id=term["id"])
+            assert not failed, f"terminals without echo: {failed}"
             groups = await rpc("clean.scan")
             print("cleaner groups:", [(g["name"], g["size"]) for g in groups])
 
@@ -121,20 +133,41 @@ def main() -> int:
                     pass
             proc.kill()
         return 0
-    port = free_port()
-    proc = subprocess.Popen([exe, "--no-window", "--port", str(port), "--token", TOKEN])
+    def run(cmd, label):
+        port = free_port()
+        print(f"--- {label}", flush=True)
+        proc = subprocess.Popen([*cmd, "--no-window", "--port", str(port), "--token", TOKEN])
+        try:
+            deadline = time.time() + 60
+            while time.time() < deadline:
+                try:
+                    socket.create_connection(("127.0.0.1", port), 0.5).close()
+                    break
+                except OSError:
+                    assert proc.poll() is None, f"{label} exited at start"
+                    time.sleep(0.3)
+            asyncio.run(drive(port))
+        finally:
+            proc.kill()
+
     try:
-        deadline = time.time() + 60
-        while time.time() < deadline:
+        run([exe], "built exe")
+    except AssertionError:
+        # tell a packaging problem apart from a problem in the program itself
+        import importlib.metadata as md
+        print("pywinpty", md.version("pywinpty"), flush=True)
+        log = Path(os.environ.get("LOCALAPPDATA", "")) / "TermDeck" / "state" / "termdeck.log"
+        if log.exists():
+            print("log:", log.read_text(encoding="utf-8", errors="replace")[-3000:])
+        root = str(Path(__file__).resolve().parents[2])
+        os.chdir(root)
+        for py, label in ((sys.executable, "source, python.exe"),
+                          (sys.executable.replace("python.exe", "pythonw.exe"), "source, pythonw.exe")):
             try:
-                socket.create_connection(("127.0.0.1", port), 0.5).close()
-                break
-            except OSError:
-                assert proc.poll() is None, "TermDeck.exe exited at start"
-                time.sleep(0.3)
-        asyncio.run(drive(port))
-    finally:
-        proc.kill()
+                run([py, "-m", "termdeck.web"], label)
+            except Exception as e:                            # noqa: BLE001
+                print(f"{label}: FAILED {e}", flush=True)
+        raise
     print("smoke test passed")
     return 0
 
